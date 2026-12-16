@@ -46,6 +46,16 @@ raw = dict((s[0], s[3]) for s in SCENARIOS)["db-conn-crash"]
 check("env value hunter2 removed from snapshot", "hunter2" not in json.dumps(redact_snapshot(raw)))
 check("password in log URL removed from snapshot", "s3cretpw" not in json.dumps(redact_snapshot(raw)))
 
+# regression found on a real cluster: secrets in container command and in last-applied-configuration
+leaky = _crash("api", 1, "boom\n")
+leaky["pods"][0]["spec"]["containers"][0]["command"] = ["sh", "-c", "curl postgres://app:s3cretpw@db/x"]
+leaky["pods"][0]["metadata"]["annotations"] = {
+    "kubectl.kubernetes.io/last-applied-configuration": '{"env":[{"value":"hunter2"}],"cmd":"postgres://a:s3cretpw@h"}'}
+leaky["pods"][0]["spec"]["containers"][0]["env"] = [{"name": "DB_PASSWORD", "value": "hunter2"}]
+_out = json.dumps(redact_snapshot(leaky))
+check("secret in container command removed", "s3cretpw" not in _out)
+check("last-applied-configuration annotation dropped", "hunter2" not in _out and "last-applied" not in _out)
+
 # --- fixer guardrails
 approve = lambda _: "y"
 os.environ["K8S_AGENT_AUDIT_LOG"] = "/proc/nonexistent/audit.log"

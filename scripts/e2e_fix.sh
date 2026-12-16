@@ -12,17 +12,27 @@ kubectl create namespace $NS --dry-run=client -o yaml | kubectl apply -f - >/dev
 sed "s/namespace: shop /namespace: $NS /" deploy/rbac/fixer-binding.example.yaml | kubectl apply -f - >/dev/null
 
 # 80 MB of memory with a 64Mi limit: OOMKilled. After the agent doubles the limit to 128Mi it fits.
-kubectl -n $NS create deployment oomtest --image=python:3.12-alpine -- \
-  python -c "import time; a=b'a'*(80*1024*1024); time.sleep(600)"
-kubectl -n $NS set resources deployment/oomtest --limits=memory=64Mi --requests=memory=32Mi >/dev/null
+cat > /tmp/oomtest.json <<'MANIFEST'
+{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"oomtest","namespace":"e2e"},
+ "spec":{"replicas":1,"selector":{"matchLabels":{"app":"oomtest"}},
+  "template":{"metadata":{"labels":{"app":"oomtest"}},
+   "spec":{"containers":[{"name":"oomtest","image":"python:3.12-alpine",
+     "command":["python","-c","import time; a=b'a'*(80*1024*1024); time.sleep(600)"],
+     "resources":{"requests":{"memory":"32Mi"},"limits":{"memory":"64Mi"}}}]}}}}
+MANIFEST
+kubectl apply -f /tmp/oomtest.json >/dev/null
 
 echo "waiting for OOMKilled ..."
-for i in $(seq 1 40); do
-  reason=$(kubectl -n $NS get pods -l app=oomtest -o jsonpath='{.items[0].status.containerStatuses[0].lastState.terminated.reason}' 2>/dev/null || true)
-  [ "$reason" = "OOMKilled" ] && break
+reason=""
+for i in $(seq 1 60); do
+  reason=$(kubectl -n $NS get pods -l app=oomtest -o jsonpath='{.items[*].status.containerStatuses[*].lastState.terminated.reason}' 2>/dev/null || true)
+  case "$reason" in *OOMKilled*) break;; esac
   sleep 3
 done
-[ "$reason" = "OOMKilled" ] || { echo "FAIL: pod never OOMKilled (last reason: '$reason')"; exit 1; }
+case "$reason" in
+  *OOMKilled*) ;;
+  *) echo "FAIL: pod never OOMKilled (last reason: '$reason')"; kubectl -n $NS describe pods | tail -30; exit 1;;
+esac
 
 echo "=== agent run (reader SA for reads, fixer SA for the fix) ==="
 echo y | python -m k8s_agent.cli "why is oomtest crashing?" -n $NS --no-ai | tee /tmp/e2e.out
@@ -37,7 +47,7 @@ sleep 20
 ready=$(kubectl -n $NS get pods -l app=oomtest -o jsonpath='{.items[*].status.containerStatuses[0].ready}')
 restarts=$(kubectl -n $NS get pods -l app=oomtest -o jsonpath='{.items[*].status.containerStatuses[0].restartCount}')
 echo "ready=$ready restarts=$restarts"
-[ "$ready" = "true" ] || { echo "FAIL: pod not Ready after fix"; exit 1; }
+[ "$(echo "$ready" | tr ' ' '\n' | sort -u | xargs)" = "true" ] || { echo "FAIL: pod not Ready after fix"; exit 1; }
 
 python -m k8s_agent.cli audit verify
 python -m k8s_agent.cli audit show -n 10
