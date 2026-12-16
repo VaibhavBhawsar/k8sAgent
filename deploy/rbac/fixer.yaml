@@ -1,0 +1,25 @@
+# Separate identity used ONLY after you approve a fix. It can patch Deployments and nothing else.
+# The ClusterRole is deliberately not bound cluster-wide. Grant it per namespace with a RoleBinding
+# (see fixer-binding.example.yaml), so a fix can never touch a namespace you did not opt in.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: k8s-agent-fixer
+  namespace: k8s-agent
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: k8s-agent-fixer
+rules:
+  # `kubectl set resources`, `set image`, `rollout restart` are all patches on the Deployment.
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "patch"]
+  # `rollout status` after the fix
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]

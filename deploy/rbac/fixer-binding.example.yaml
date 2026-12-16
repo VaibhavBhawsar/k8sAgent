@@ -1,0 +1,14 @@
+# Opt a namespace in to approved fixes. Copy, change `namespace`, then: kubectl apply -f <file>
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: k8s-agent-fixer
+  namespace: shop        # <- the namespace the agent may fix
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: k8s-agent-fixer
+subjects:
+  - kind: ServiceAccount
+    name: k8s-agent-fixer
+    namespace: k8s-agent
