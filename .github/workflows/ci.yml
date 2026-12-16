@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Synthetic scenarios
+        run: python -m k8s_agent.eval
+      - name: Replay real-cluster fixtures
+        run: |
+          if ls tests/fixtures/real/*.json >/dev/null 2>&1; then
+            python -m k8s_agent.eval --fixtures tests/fixtures/real
+          else
+            echo "no real fixtures committed yet"
+          fi
+
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: k8sagent
+          config: deploy/kind-config.yaml
+      - name: Eval against real broken workloads
+        run: python -m k8s_agent.live_eval --save-fixtures live-fixtures --summary "$GITHUB_STEP_SUMMARY" --timeout 300
+      - name: Cluster state on failure
+        if: failure()
+        run: |
+          kubectl get pods -A -o wide || true
+          kubectl get events -A --sort-by=.lastTimestamp | tail -60 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-fixtures
+          path: live-fixtures/

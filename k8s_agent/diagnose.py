@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 class Fix:
     description: str
     argv: list[str]  # full kubectl argument list, without the leading "kubectl"
+    namespace: str = ""
 
 
 @dataclass
@@ -28,7 +29,12 @@ def _mem_to_mi(q: str) -> int:
 
 
 def _workload(pod: dict) -> str:
-    app = pod["metadata"].get("labels", {}).get("app")
+    """Name the owning Deployment: from owner ReplicaSet (strip the hash), else common labels."""
+    for ref in pod["metadata"].get("ownerReferences", []) or []:
+        if ref.get("kind") == "ReplicaSet" and "-" in ref["name"]:
+            return f"deployment/{ref['name'].rsplit('-', 1)[0]}"
+    labels = pod["metadata"].get("labels", {})
+    app = labels.get("app") or labels.get("app.kubernetes.io/name")
     return f"deployment/{app}" if app else ""
 
 
@@ -90,10 +96,10 @@ def _diagnose_pod(snap: dict, pod: dict) -> Diagnosis | None:
         if wreason in ("ImagePullBackOff", "ErrImagePull"):
             text = f"{wmsg} {ev_text}"
             ev = [t for t in [wmsg] if t] + [f"{e['reason']}: {e['message']}" for e in events if "pull" in e["message"].lower()][:2]
-            if re.search(r"manifest.*(unknown|not found)|not found: manifest", text):
+            if re.search(r"(?i)manifest unknown|manifest.*not found|not found: manifest|failed to resolve reference.*: not found", text):
                 return mk("image_tag_not_found", f"The registry has no such tag for image '{image}'.", ev,
                           advice=f"Set an existing tag, e.g. kubectl set image {wl or 'deployment/<name>'} {cname}=<image>:<valid-tag>")
-            if re.search(r"(?i)unauthorized|authentication required|pull access denied|denied", text):
+            if re.search(r"(?i)unauthorized|authentication required|pull access denied|denied|forbidden|failed to authorize", text):
                 return mk("image_pull_denied", f"The registry denied access to '{image}'. Either the repository name is wrong or credentials are missing.", ev,
                           advice="Check the repository name, then create an imagePullSecret and reference it in the pod spec.")
             return mk("image_pull_other", f"Cannot pull image '{image}'.", ev)
@@ -119,12 +125,14 @@ def _diagnose_pod(snap: dict, pod: dict) -> Diagnosis | None:
             ev = [f"Container '{cname}' last state: OOMKilled (exit code {term.get('exitCode')}), restarts: {st.get('restartCount')}",
                   f"Current memory limit: {cur_limit}"] + _tail(logs, 2)
             fix = Fix(f"Raise memory limit of {cname} from {cur_limit} to {new}Mi",
-                      ["set", "resources", wl, "-n", ns, "-c", cname, f"--limits=memory={new}Mi"]) if wl else None
+                      ["set", "resources", wl, "-n", ns, "-c", cname, f"--limits=memory={new}Mi"], ns) if wl else None
             return mk("oom_killed", f"Container '{cname}' exceeds its memory limit ({cur_limit}) and is killed.", ev, fix,
                       "If memory keeps growing after the increase, look for a leak instead of raising the limit again.")
-        if term.get("exitCode") in (126, 127) or re.search(r"executable file not found|exec format error|no such file or directory.*exec", f"{term.get('message','')} {wmsg} {ev_text}"):
+        start_text = f"{term.get('message','')} {wmsg} {ev_text}"
+        if (term.get("exitCode") in (126, 127) or term.get("reason") == "StartError" or wreason == "RunContainerError"
+                or re.search(r"executable file not found|exec format error|unable to start container process|OCI runtime create failed", start_text)):
             return mk("bad_command", f"Container '{cname}' cannot start its command (exit {term.get('exitCode')}).",
-                      [term.get("message", "") or wmsg] + _tail(logs, 2),
+                      [term.get("message", "") or wmsg or start_text.strip()] + _tail(logs, 2),
                       advice="Fix the command/args in the Deployment or the image entrypoint.")
         if re.search(r"Liveness probe failed", ev_text) and (wreason == "CrashLoopBackOff" or st.get("restartCount", 0) > 0):
             ev = [f"{e['reason']}: {e['message']}" for e in events if "Liveness" in e["message"] or e["reason"] == "Killing"][:3]
@@ -141,7 +149,23 @@ def _diagnose_pod(snap: dict, pod: dict) -> Diagnosis | None:
                 ev = [f"{e['reason']}: {e['message']}" for e in events if "Readiness" in e["message"]][:2]
                 return mk("readiness_probe_failed", f"'{cname}' runs but never becomes Ready, so it gets no traffic.", ev,
                           advice="Check the readiness probe path/port, and that the app listens on the same port.")
+
+    # --- unhealthy but no rule matched: hand over to the AI fallback with whatever we have
+    sts = status.get("containerStatuses", [])
+    if status.get("phase") in ("Pending", "Failed", "Unknown") or any(not s.get("ready") for s in sts):
+        if status.get("phase") != "Succeeded" and not _just_starting(status):
+            evidence = [f"phase: {status.get('phase')}"] + [e["reason"] + ": " + e["message"] for e in events[:3]]
+            return mk("unknown", "The pod is not healthy and no built-in rule explains why.", evidence,
+                      advice="See the AI analysis below if enabled, otherwise run `kubectl describe pod`.")
     return None
+
+
+def _just_starting(status: dict) -> bool:
+    """ContainerCreating / Pending-without-conditions is normal for the first seconds."""
+    for st in status.get("containerStatuses", []):
+        if (st.get("state", {}).get("waiting") or {}).get("reason") in ("ContainerCreating", "PodInitializing"):
+            return True
+    return status.get("phase") == "Pending" and not status.get("conditions")
 
 
 def diagnose(snap: dict) -> list[Diagnosis]:
