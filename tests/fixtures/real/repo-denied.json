@@ -1,0 +1,439 @@
+{
+  "expected": "image_pull_denied",
+  "name": "repo-denied",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "repo-denied-6c5cc44884-rwl6j",
+          "namespace": "shop",
+          "resourceVersion": "592",
+          "uid": "59660e56-5c3c-44bf-8595-1701db5ebc20"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:13Z",
+        "message": "Successfully assigned shop/repo-denied-6c5cc44884-rwl6j to k8sagent-worker",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "repo-denied-6c5cc44884-rwl6j.18f1ac4d193cb79e",
+          "namespace": "shop",
+          "resourceVersion": "597",
+          "uid": "b38af5ca-ac94-4439-a246-cec1c2d1f879"
+        },
+        "reason": "Scheduled",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{repo-denied}",
+          "kind": "Pod",
+          "name": "repo-denied-6c5cc44884-rwl6j",
+          "namespace": "shop",
+          "resourceVersion": "594",
+          "uid": "59660e56-5c3c-44bf-8595-1701db5ebc20"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:32Z",
+        "message": "Pulling image \"ghcr.io/k8sagent-nonexistent/serch:1.0\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "repo-denied-6c5cc44884-rwl6j.18f1ac4d342c7b41",
+          "namespace": "shop",
+          "resourceVersion": "998",
+          "uid": "ec23181b-d8d7-4b7c-b984-2f391a9cfcaa"
+        },
+        "reason": "Pulling",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:17Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{repo-denied}",
+          "kind": "Pod",
+          "name": "repo-denied-6c5cc44884-rwl6j",
+          "namespace": "shop",
+          "resourceVersion": "594",
+          "uid": "59660e56-5c3c-44bf-8595-1701db5ebc20"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:32Z",
+        "message": "Failed to pull image \"ghcr.io/k8sagent-nonexistent/serch:1.0\": failed to pull and unpack image \"ghcr.io/k8sagent-nonexistent/serch:1.0\": failed to resolve reference \"ghcr.io/k8sagent-nonexistent/serch:1.0\": failed to authorize: failed to fetch anonymous token: <redacted> status from GET request to https://ghcr.io/token?scope=repository%3Ak8sagent-nonexistent%2Fserch%3Apull&service=ghcr.io: 403 Forbidden",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "repo-denied-6c5cc44884-rwl6j.18f1ac4dfcb2a776",
+          "namespace": "shop",
+          "resourceVersion": "1007",
+          "uid": "24fc7069-237a-415e-babf-41e31d3103f5"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:17Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{repo-denied}",
+          "kind": "Pod",
+          "name": "repo-denied-6c5cc44884-rwl6j",
+          "namespace": "shop",
+          "resourceVersion": "594",
+          "uid": "59660e56-5c3c-44bf-8595-1701db5ebc20"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:32Z",
+        "message": "Error: ErrImagePull",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "repo-denied-6c5cc44884-rwl6j.18f1ac4dfcc0448a",
+          "namespace": "shop",
+          "resourceVersion": "1008",
+          "uid": "b8f633f5-0ed1-4f22-8bcb-0281eccaa060"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:17Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{repo-denied}",
+          "kind": "Pod",
+          "name": "repo-denied-6c5cc44884-rwl6j",
+          "namespace": "shop",
+          "resourceVersion": "594",
+          "uid": "59660e56-5c3c-44bf-8595-1701db5ebc20"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:45Z",
+        "message": "Back-off pulling image \"ghcr.io/k8sagent-nonexistent/serch:1.0\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "repo-denied-6c5cc44884-rwl6j.18f1ac4e0c6e3762",
+          "namespace": "shop",
+          "resourceVersion": "1072",
+          "uid": "2c0432ab-e8d8-4e9f-8351-12b294c7090b"
+        },
+        "reason": "BackOff",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:17Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{repo-denied}",
+          "kind": "Pod",
+          "name": "repo-denied-6c5cc44884-rwl6j",
+          "namespace": "shop",
+          "resourceVersion": "594",
+          "uid": "59660e56-5c3c-44bf-8595-1701db5ebc20"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:45Z",
+        "message": "Error: ImagePullBackOff",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "repo-denied-6c5cc44884-rwl6j.18f1ac4e0c70002c",
+          "namespace": "shop",
+          "resourceVersion": "1073",
+          "uid": "7287905f-228b-4205-90f7-5cdacf80ce98"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "repo-denied-6c5cc44884",
+          "namespace": "shop",
+          "resourceVersion": "590",
+          "uid": "38c6f0b8-cf00-4ca4-9dc8-c7837d78d5c7"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:13Z",
+        "message": "Created pod: repo-denied-6c5cc44884-rwl6j",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "repo-denied-6c5cc44884.18f1ac4d18e0a019",
+          "namespace": "shop",
+          "resourceVersion": "595",
+          "uid": "af78e2d6-559f-4cb1-a732-4dfc187953e0"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {},
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "generateName": "repo-denied-6c5cc44884-",
+          "generation": 1,
+          "labels": {
+            "app": "repo-denied",
+            "pod-template-hash": "6c5cc44884"
+          },
+          "name": "repo-denied-6c5cc44884-rwl6j",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "repo-denied-6c5cc44884",
+              "uid": "38c6f0b8-cf00-4ca4-9dc8-c7837d78d5c7"
+            }
+          ],
+          "resourceVersion": "1071",
+          "uid": "59660e56-5c3c-44bf-8595-1701db5ebc20"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "ghcr.io/k8sagent-nonexistent/serch:1.0",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "repo-denied",
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-jxpr9",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "k8sagent-worker",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-jxpr9",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:17Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "message": "containers with unready status: [repo-denied]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "message": "containers with unready status: [repo-denied]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "image": "ghcr.io/k8sagent-nonexistent/serch:1.0",
+              "imageID": "",
+              "lastState": {},
+              "name": "repo-denied",
+              "ready": false,
+              "restartCount": 0,
+              "started": false,
+              "state": {
+                "waiting": {
+                  "message": "failed to pull and unpack image \"ghcr.io/k8sagent-nonexistent/serch:1.0\": failed to resolve reference \"ghcr.io/k8sagent-nonexistent/serch:1.0\": failed to authorize: failed to fetch anonymous token: <redacted> status from GET request to https://ghcr.io/token?scope=repository%3Ak8sagent-nonexistent%2Fserch%3Apull&service=ghcr.io: 403 Forbidden",
+                  "reason": "ErrImagePull"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-jxpr9",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "172.18.0.3",
+          "hostIPs": [
+            {
+              "ip": "172.18.0.3"
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Pending",
+          "podIP": "10.244.1.6",
+          "podIPs": [
+            {
+              "ip": "10.244.1.6"
+            }
+          ],
+          "qosClass": "Burstable",
+          "startTime": "2026-12-16T07:46:13Z"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "k8s-agent"
+version = "0.2.0"
+description = "Kubernetes troubleshooting agent: reads pod status, events and logs, explains the cause, and fixes only with your approval."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []  # standard library only; kubectl must be on PATH
+
+[project.scripts]
+k8s-agent = "k8s_agent.cli:main"
+
+[tool.setuptools]
+packages = ["k8s_agent"]

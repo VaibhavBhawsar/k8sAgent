@@ -1,0 +1,245 @@
+{
+  "expected": "pvc_unbound",
+  "name": "pending-pvc",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:15Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "pending-pvc-75d56c469c-qt96s",
+          "namespace": "shop",
+          "resourceVersion": "725",
+          "uid": "ade6ab6f-c663-4554-9aa1-0f92245d8e6e"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:15Z",
+        "message": "0/2 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "name": "pending-pvc-75d56c469c-qt96s.18f1ac4d82e1fbbb",
+          "namespace": "shop",
+          "resourceVersion": "726",
+          "uid": "3b2ce6d4-5675-4440-b5c9-dd41bcb03e85"
+        },
+        "reason": "FailedScheduling",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:15Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "pending-pvc-75d56c469c",
+          "namespace": "shop",
+          "resourceVersion": "724",
+          "uid": "c40f8020-80c4-49d9-a6f8-0ece09a11314"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:15Z",
+        "message": "Created pod: pending-pvc-75d56c469c-qt96s",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "name": "pending-pvc-75d56c469c.18f1ac4d83081897",
+          "namespace": "shop",
+          "resourceVersion": "729",
+          "uid": "5059264f-08ab-4ee8-bdf6-3e0c238c937c"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "PersistentVolumeClaim",
+          "name": "pending-pvc-data",
+          "namespace": "shop",
+          "resourceVersion": "706",
+          "uid": "9a65be69-257a-4233-9291-8b8b01748891"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:26Z",
+        "message": "storageclass.storage.k8s.io \"no-such-class\" not found",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "pending-pvc-data.18f1ac4d7223c252",
+          "namespace": "shop",
+          "resourceVersion": "946",
+          "uid": "cc498b59-5052-4e17-a2cb-6ee5ec735b31"
+        },
+        "reason": "ProvisioningFailed",
+        "reportingComponent": "persistentvolume-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "persistentvolume-controller"
+        },
+        "type": "Warning"
+      }
+    ],
+    "logs": {},
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "generateName": "pending-pvc-75d56c469c-",
+          "generation": 1,
+          "labels": {
+            "app": "pending-pvc",
+            "pod-template-hash": "75d56c469c"
+          },
+          "name": "pending-pvc-75d56c469c-qt96s",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "pending-pvc-75d56c469c",
+              "uid": "c40f8020-80c4-49d9-a6f8-0ece09a11314"
+            }
+          ],
+          "resourceVersion": "727",
+          "uid": "ade6ab6f-c663-4554-9aa1-0f92245d8e6e"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "nginx:1.27-alpine",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "pending-pvc",
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/data",
+                  "name": "data"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-gc4r9",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "data",
+              "persistentVolumeClaim": {
+                "claimName": "pending-pvc-data"
+              }
+            },
+            {
+              "name": "kube-api-access-gc4r9",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:15Z",
+              "message": "0/2 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found",
+              "observedGeneration": 1,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "PodScheduled"
+            }
+          ],
+          "phase": "Pending",
+          "qosClass": "Burstable"
+        }
+      }
+    ]
+  }
+}

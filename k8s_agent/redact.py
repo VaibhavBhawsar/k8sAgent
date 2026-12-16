@@ -26,17 +26,40 @@ def redact_text(text: str) -> str:
     return text
 
 
+# Metadata that can hold a full copy of the manifest (including env values and commands).
+_DROP_ANNOTATIONS = ("kubectl.kubernetes.io/last-applied-configuration",)
+
+
+def _scrub(obj):
+    """Apply redact_text to every string anywhere in the structure."""
+    if isinstance(obj, str):
+        return redact_text(obj)
+    if isinstance(obj, list):
+        return [_scrub(v) for v in obj]
+    if isinstance(obj, dict):
+        return {k: _scrub(v) for k, v in obj.items()}
+    return obj
+
+
 def redact_snapshot(snapshot: dict) -> dict:
-    """Return a copy with env values, logs and event messages scrubbed."""
+    """Return a copy that is safe to show or send to a model.
+
+    - env values are replaced (names are kept); valueFrom references are dropped
+    - last-applied-configuration and managedFields are dropped
+    - every remaining string (commands, args, probes, events, logs) goes through redact_text
+    """
     snap = copy.deepcopy(snapshot)
     for pod in snap.get("pods", []):
+        meta = pod.get("metadata", {})
+        meta.pop("managedFields", None)
+        for key in _DROP_ANNOTATIONS:
+            meta.get("annotations", {}).pop(key, None)
         spec = pod.get("spec", {})
         for c in spec.get("containers", []) + spec.get("initContainers", []):
             for env in c.get("env", []) or []:
-                # keep the variable name, drop the value and any secretKeyRef detail
                 env["value"] = REDACTED
                 env.pop("valueFrom", None)
-    for ev in snap.get("events", []):
-        ev["message"] = redact_text(ev.get("message", ""))
-    snap["logs"] = {k: redact_text(v) for k, v in snap.get("logs", {}).items()}
+    snap["pods"] = _scrub(snap.get("pods", []))
+    snap["events"] = _scrub(snap.get("events", []))
+    snap["logs"] = _scrub(snap.get("logs", {}))
     return snap

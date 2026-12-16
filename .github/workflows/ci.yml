@@ -1,0 +1,94 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # live job commits real-cluster fixtures once
+  pull-requests: write
+  issues: write
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Synthetic scenarios
+        run: python -m k8s_agent.eval
+      - name: Replay real-cluster fixtures
+        run: |
+          if ls tests/fixtures/real/*.json >/dev/null 2>&1; then
+            python -m k8s_agent.eval --fixtures tests/fixtures/real
+          else
+            echo "no real fixtures committed yet"
+          fi
+      - name: Audit log and fixer safety checks
+        run: python scripts/selfcheck.py
+
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: k8sagent
+          config: deploy/kind-config.yaml
+      - name: RBAC grants exactly what is intended
+        run: |
+          set -o pipefail
+          bash scripts/rbac_check.sh 2>&1 | tee rbac.log
+      - name: Eval against real broken workloads (reads run as the read-only ServiceAccount)
+        if: always()
+        run: |
+          set -o pipefail
+          python -m k8s_agent.live_eval --reader-sa k8s-agent:k8s-agent-reader --save-fixtures live-fixtures \
+            --summary "$GITHUB_STEP_SUMMARY" --timeout 300 2>&1 | tee live.log
+      - name: End to end - diagnose, approve and verify a real fix
+        if: always()
+        run: |
+          set -o pipefail
+          bash scripts/e2e_fix.sh 2>&1 | tee e2e.log
+      - name: Commit real-cluster fixtures (first successful run only)
+        if: success() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && hashFiles('tests/fixtures/real/*.json') == ''
+        run: |
+          mkdir -p tests/fixtures/real
+          cp live-fixtures/*.json tests/fixtures/real/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/fixtures/real
+          git commit -m "Add real-cluster fixtures captured by CI (redacted)"
+          git push origin "HEAD:refs/heads/${{ github.head_ref }}"
+      - name: Cluster state
+        if: always()
+        run: |
+          { echo "---- kubectl get pods -A"; kubectl get pods -A -o wide;
+            echo; echo "---- recent events"; kubectl get events -A --sort-by=.lastTimestamp | tail -40; } > cluster-state.log 2>&1 || true
+      - name: Post results to the pull request
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### Real-cluster results (kind), commit ${GITHUB_SHA::7}"
+            for f in rbac live e2e; do
+              echo "#### $f"; echo '```'; tail -c 20000 $f.log 2>/dev/null || echo "(no output)"; echo '```'
+            done
+            echo "<details><summary>cluster state</summary>"; echo; echo '```'; tail -c 8000 cluster-state.log; echo '```'; echo "</details>"
+          } > comment.md
+          gh api "repos/${GITHUB_REPOSITORY}/issues/${{ github.event.pull_request.number }}/comments" -F body=@comment.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-fixtures
+          path: live-fixtures/

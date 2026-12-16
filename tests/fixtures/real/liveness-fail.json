@@ -1,0 +1,590 @@
+{
+  "expected": "liveness_probe_failed",
+  "name": "liveness-fail",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:15Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "liveness-fail-655bb759f7-p9gq7",
+          "namespace": "shop",
+          "resourceVersion": "754",
+          "uid": "6a848a94-5153-4589-8d87-f9416d5f14cb"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:15Z",
+        "message": "Successfully assigned shop/liveness-fail-655bb759f7-p9gq7 to k8sagent-worker",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "name": "liveness-fail-655bb759f7-p9gq7.18f1ac4daea1afc5",
+          "namespace": "shop",
+          "resourceVersion": "765",
+          "uid": "67f161c1-feec-41dd-a2f9-4e0309c2fdc5"
+        },
+        "reason": "Scheduled",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:18Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{liveness-fail}",
+          "kind": "Pod",
+          "name": "liveness-fail-655bb759f7-p9gq7",
+          "namespace": "shop",
+          "resourceVersion": "758",
+          "uid": "6a848a94-5153-4589-8d87-f9416d5f14cb"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:18Z",
+        "message": "Pulling image \"nginx:1.27-alpine\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:18Z",
+          "name": "liveness-fail-655bb759f7-p9gq7.18f1ac4e32e79b1c",
+          "namespace": "shop",
+          "resourceVersion": "834",
+          "uid": "9a303e05-6948-49ba-9d71-207d3eb5f9f7"
+        },
+        "reason": "Pulling",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:22Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{liveness-fail}",
+          "kind": "Pod",
+          "name": "liveness-fail-655bb759f7-p9gq7",
+          "namespace": "shop",
+          "resourceVersion": "758",
+          "uid": "6a848a94-5153-4589-8d87-f9416d5f14cb"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:22Z",
+        "message": "Successfully pulled image \"nginx:1.27-alpine\" in 416ms (4.453s including waiting). Image size: 20984244 bytes.",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:22Z",
+          "name": "liveness-fail-655bb759f7-p9gq7.18f1ac4f3c6001ff",
+          "namespace": "shop",
+          "resourceVersion": "914",
+          "uid": "4a5a6639-5994-4aa0-84d1-4d77d4f767db"
+        },
+        "reason": "Pulled",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 4,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:22Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{liveness-fail}",
+          "kind": "Pod",
+          "name": "liveness-fail-655bb759f7-p9gq7",
+          "namespace": "shop",
+          "resourceVersion": "758",
+          "uid": "6a848a94-5153-4589-8d87-f9416d5f14cb"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:40Z",
+        "message": "Container created",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:22Z",
+          "name": "liveness-fail-655bb759f7-p9gq7.18f1ac4f3d13ebdf",
+          "namespace": "shop",
+          "resourceVersion": "1043",
+          "uid": "f0216b6b-1e57-4520-b760-9e740baac1ad"
+        },
+        "reason": "Created",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 4,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:22Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{liveness-fail}",
+          "kind": "Pod",
+          "name": "liveness-fail-655bb759f7-p9gq7",
+          "namespace": "shop",
+          "resourceVersion": "758",
+          "uid": "6a848a94-5153-4589-8d87-f9416d5f14cb"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:40Z",
+        "message": "Container started",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:22Z",
+          "name": "liveness-fail-655bb759f7-p9gq7.18f1ac4f415f2392",
+          "namespace": "shop",
+          "resourceVersion": "1044",
+          "uid": "e776f965-6486-4a5a-a1d6-e88b81dea957"
+        },
+        "reason": "Started",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 4,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:24Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{liveness-fail}",
+          "kind": "Pod",
+          "name": "liveness-fail-655bb759f7-p9gq7",
+          "namespace": "shop",
+          "resourceVersion": "758",
+          "uid": "6a848a94-5153-4589-8d87-f9416d5f14cb"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:42Z",
+        "message": "Liveness probe failed: HTTP probe failed with statuscode: 404",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:24Z",
+          "name": "liveness-fail-655bb759f7-p9gq7.18f1ac4fb0c357b9",
+          "namespace": "shop",
+          "resourceVersion": "1053",
+          "uid": "683946f9-baab-4cfd-bb2f-09e4fa7624aa"
+        },
+        "reason": "Unhealthy",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 4,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:24Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{liveness-fail}",
+          "kind": "Pod",
+          "name": "liveness-fail-655bb759f7-p9gq7",
+          "namespace": "shop",
+          "resourceVersion": "758",
+          "uid": "6a848a94-5153-4589-8d87-f9416d5f14cb"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:42Z",
+        "message": "Container liveness-fail failed liveness probe, will be restarted",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:24Z",
+          "name": "liveness-fail-655bb759f7-p9gq7.18f1ac4fb228785f",
+          "namespace": "shop",
+          "resourceVersion": "1054",
+          "uid": "b6824907-dc52-4ca9-b567-21c391a7608a"
+        },
+        "reason": "Killing",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:24Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{liveness-fail}",
+          "kind": "Pod",
+          "name": "liveness-fail-655bb759f7-p9gq7",
+          "namespace": "shop",
+          "resourceVersion": "758",
+          "uid": "6a848a94-5153-4589-8d87-f9416d5f14cb"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:40Z",
+        "message": "Container image \"nginx:1.27-alpine\" already present on machine and can be accessed by the pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:24Z",
+          "name": "liveness-fail-655bb759f7-p9gq7.18f1ac4fb552e450",
+          "namespace": "shop",
+          "resourceVersion": "1042",
+          "uid": "8bcc037e-f5b5-4621-ac5b-0394bc7179bf"
+        },
+        "reason": "Pulled",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 5,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:28Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{liveness-fail}",
+          "kind": "Pod",
+          "name": "liveness-fail-655bb759f7-p9gq7",
+          "namespace": "shop",
+          "resourceVersion": "758",
+          "uid": "6a848a94-5153-4589-8d87-f9416d5f14cb"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:42Z",
+        "message": "Back-off restarting failed container liveness-fail in pod liveness-fail-655bb759f7-p9gq7_shop(6a848a94-5153-4589-8d87-f9416d5f14cb)",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:28Z",
+          "name": "liveness-fail-655bb759f7-p9gq7.18f1ac50a5228e6b",
+          "namespace": "shop",
+          "resourceVersion": "1057",
+          "uid": "f0e4b6bc-6264-4c47-b8ec-5ca2639c7adb"
+        },
+        "reason": "BackOff",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:15Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "liveness-fail-655bb759f7",
+          "namespace": "shop",
+          "resourceVersion": "750",
+          "uid": "ea12280d-a150-4e83-ab1d-9cf58c1d15e2"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:15Z",
+        "message": "Created pod: liveness-fail-655bb759f7-p9gq7",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "name": "liveness-fail-655bb759f7.18f1ac4daae8068a",
+          "namespace": "shop",
+          "resourceVersion": "759",
+          "uid": "b559486d-df5b-4492-ae8c-260fe83a6288"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {
+      "liveness-fail-655bb759f7-p9gq7/liveness-fail": "/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration\n/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh\n10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf\n10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf\n/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh\n/docker-entrypoint.sh: Configuration complete; ready for start up\n2026/12/16 07:46:40 [notice] 1#1: using the \"epoll\" event method\n2026/12/16 07:46:40 [notice] 1#1: nginx/1.27.5\n2026/12/16 07:46:40 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0) \n2026/12/16 07:46:40 [notice] 1#1: OS: Linux 7.0.0-1020-azure\n2026/12/16 07:46:40 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 2147483584:2147483584\n2026/12/16 07:46:40 [notice] 1#1: start worker processes\n2026/12/16 07:46:40 [notice] 1#1: start worker process 37\n2026/12/16 07:46:40 [notice] 1#1: start worker process 38\n2026/12/16 07:46:40 [notice] 1#1: start worker process 39\n2026/12/16 07:46:40 [notice] 1#1: start worker process 40\n2026/12/16 07:46:42 [error] 37#37: *1 open() \"/usr/share/nginx/html/nope\" failed (2: No such file or directory), client: 10.244.1.1, server: localhost, request: \"GET /nope HTTP/1.1\", host: \"10.244.1.14:80\"\n10.244.1.1 - - [16/Dec/2026:07:46:42 +0000] \"GET /nope HTTP/1.1\" 404 153 \"-\" \"kube-probe/1.35\" \"-\"\n2026/12/16 07:46:42 [notice] 1#1: signal 3 (SIGQUIT) received, shutting down\n2026/12/16 07:46:42 [notice] 37#37: gracefully shutting down\n2026/12/16 07:46:42 [notice] 37#37: exiting\n2026/12/16 07:46:42 [notice] 38#38: gracefully shutting down\n2026/12/16 07:46:42 [notice] 38#38: exiting\n2026/12/16 07:46:42 [notice] 40#40: gracefully shutting down\n2026/12/16 07:46:42 [notice] 40#40: exiting\n2026/12/16 07:46:42 [notice] 39#39: gracefully shutting down\n2026/12/16 07:46:42 [notice] 39#39: exiting\n2026/12/16 07:46:42 [notice] 37#37: exit\n2026/12/16 07:46:42 [notice] 40#40: exit\n2026/12/16 07:46:42 [notice] 39#39: exit\n2026/12/16 07:46:42 [notice] 38#38: exit\n2026/12/16 07:46:42 [notice] 1#1: signal 17 (SIGCHLD) received from 37\n2026/12/16 07:46:42 [notice] 1#1: worker process 37 exited with code 0\n2026/12/16 07:46:42 [notice] 1#1: worker process 38 exited with code 0\n2026/12/16 07:46:42 [notice] 1#1: worker process 39 exited with code 0\n2026/12/16 07:46:42 [notice] 1#1: worker process 40 exited with code 0\n2026/12/16 07:46:42 [notice] 1#1: exit\n"
+    },
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "generateName": "liveness-fail-655bb759f7-",
+          "generation": 1,
+          "labels": {
+            "app": "liveness-fail",
+            "pod-template-hash": "655bb759f7"
+          },
+          "name": "liveness-fail-655bb759f7-p9gq7",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "liveness-fail-655bb759f7",
+              "uid": "ea12280d-a150-4e83-ab1d-9cf58c1d15e2"
+            }
+          ],
+          "resourceVersion": "1058",
+          "uid": "6a848a94-5153-4589-8d87-f9416d5f14cb"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "nginx:1.27-alpine",
+              "imagePullPolicy": "IfNotPresent",
+              "livenessProbe": {
+                "failureThreshold": 1,
+                "httpGet": {
+                  "path": "/nope",
+                  "port": 80,
+                  "scheme": "HTTP"
+                },
+                "initialDelaySeconds": 1,
+                "periodSeconds": 2,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "name": "liveness-fail",
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-jznxl",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "k8sagent-worker",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-jznxl",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:23Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:15Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:42Z",
+              "message": "containers with unready status: [liveness-fail]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:42Z",
+              "message": "containers with unready status: [liveness-fail]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:15Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "16Mi"
+              },
+              "containerID": "containerd://52069f1b3d6f968b9ab809ddeb9dd7302aef196f2fe8d8b6b2214d5753390729",
+              "image": "docker.io/library/nginx:1.27-alpine",
+              "imageID": "docker.io/library/nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10",
+              "lastState": {
+                "terminated": {
+                  "containerID": "containerd://52069f1b3d6f968b9ab809ddeb9dd7302aef196f2fe8d8b6b2214d5753390729",
+                  "exitCode": 0,
+                  "finishedAt": "2026-12-16T07:46:42Z",
+                  "reason": "Completed",
+                  "startedAt": "2026-12-16T07:46:40Z"
+                }
+              },
+              "name": "liveness-fail",
+              "ready": false,
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "restartCount": 3,
+              "started": false,
+              "state": {
+                "waiting": {
+                  "message": "back-off 20s restarting failed container=liveness-fail pod=liveness-fail-655bb759f7-p9gq7_shop(6a848a94-5153-4589-8d87-f9416d5f14cb)",
+                  "reason": "CrashLoopBackOff"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 0,
+                  "supplementalGroups": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    10,
+                    11,
+                    20,
+                    26,
+                    27
+                  ],
+                  "uid": 0
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-jznxl",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "172.18.0.3",
+          "hostIPs": [
+            {
+              "ip": "172.18.0.3"
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Running",
+          "podIP": "10.244.1.14",
+          "podIPs": [
+            {
+              "ip": "10.244.1.14"
+            }
+          ],
+          "qosClass": "Burstable",
+          "startTime": "2026-12-16T07:46:15Z"
+        }
+      }
+    ]
+  }
+}

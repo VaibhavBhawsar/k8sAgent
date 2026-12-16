@@ -1,0 +1,340 @@
+{
+  "expected": "invalid_image_name",
+  "name": "bad-image-name",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "bad-image-name-59c5d488bb-h64ct",
+          "namespace": "shop",
+          "resourceVersion": "621",
+          "uid": "cb906ca6-b323-4f26-8883-7a9ce0f8de89"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:13Z",
+        "message": "Successfully assigned shop/bad-image-name-59c5d488bb-h64ct to k8sagent-worker",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "bad-image-name-59c5d488bb-h64ct.18f1ac4d2a07660f",
+          "namespace": "shop",
+          "resourceVersion": "627",
+          "uid": "336ef6b7-ea88-4fe5-8ed6-6f5fe2c2756f"
+        },
+        "reason": "Scheduled",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{bad-image-name}",
+          "kind": "Pod",
+          "name": "bad-image-name-59c5d488bb-h64ct",
+          "namespace": "shop",
+          "resourceVersion": "625",
+          "uid": "cb906ca6-b323-4f26-8883-7a9ce0f8de89"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:29Z",
+        "message": "Failed to apply default image tag \"Nginx//BAD:LATEST!\": couldn't parse image name \"Nginx//BAD:LATEST!\": invalid reference format: repository name (/BAD) must be lowercase",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "bad-image-name-59c5d488bb-h64ct.18f1ac4d45c03630",
+          "namespace": "shop",
+          "resourceVersion": "967",
+          "uid": "bf28876f-1fd3-4951-a208-85ad311aa3bf"
+        },
+        "reason": "InspectFailed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{bad-image-name}",
+          "kind": "Pod",
+          "name": "bad-image-name-59c5d488bb-h64ct",
+          "namespace": "shop",
+          "resourceVersion": "625",
+          "uid": "cb906ca6-b323-4f26-8883-7a9ce0f8de89"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:29Z",
+        "message": "Error: InvalidImageName",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "bad-image-name-59c5d488bb-h64ct.18f1ac4d45c10001",
+          "namespace": "shop",
+          "resourceVersion": "968",
+          "uid": "d98d17eb-a981-4fff-a147-9a4e38ff4c2e"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "bad-image-name-59c5d488bb",
+          "namespace": "shop",
+          "resourceVersion": "619",
+          "uid": "ffa6f68d-49c5-4aa1-98a3-1db698a5d1e4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:13Z",
+        "message": "Created pod: bad-image-name-59c5d488bb-h64ct",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "bad-image-name-59c5d488bb.18f1ac4d2916b990",
+          "namespace": "shop",
+          "resourceVersion": "623",
+          "uid": "9229a7b4-a132-4536-842f-f6f8b6b50076"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {},
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "generateName": "bad-image-name-59c5d488bb-",
+          "generation": 1,
+          "labels": {
+            "app": "bad-image-name",
+            "pod-template-hash": "59c5d488bb"
+          },
+          "name": "bad-image-name-59c5d488bb-h64ct",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "bad-image-name-59c5d488bb",
+              "uid": "ffa6f68d-49c5-4aa1-98a3-1db698a5d1e4"
+            }
+          ],
+          "resourceVersion": "682",
+          "uid": "cb906ca6-b323-4f26-8883-7a9ce0f8de89"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "Nginx//BAD:LATEST!",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "bad-image-name",
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-k9lwv",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "k8sagent-worker",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-k9lwv",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:14Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "message": "containers with unready status: [bad-image-name]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "message": "containers with unready status: [bad-image-name]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "image": "Nginx//BAD:LATEST!",
+              "imageID": "",
+              "lastState": {},
+              "name": "bad-image-name",
+              "ready": false,
+              "restartCount": 0,
+              "started": false,
+              "state": {
+                "waiting": {
+                  "message": "Failed to apply default image tag \"Nginx//BAD:LATEST!\": couldn't parse image name \"Nginx//BAD:LATEST!\": invalid reference format: repository name (/BAD) must be lowercase",
+                  "reason": "InvalidImageName"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-k9lwv",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "172.18.0.3",
+          "hostIPs": [
+            {
+              "ip": "172.18.0.3"
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Pending",
+          "podIP": "10.244.1.8",
+          "podIPs": [
+            {
+              "ip": "10.244.1.8"
+            }
+          ],
+          "qosClass": "Burstable",
+          "startTime": "2026-12-16T07:46:13Z"
+        }
+      }
+    ]
+  }
+}
