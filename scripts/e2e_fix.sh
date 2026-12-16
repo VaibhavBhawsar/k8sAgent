@@ -11,7 +11,7 @@ export K8S_AGENT_FIXER_SA=k8s-agent:k8s-agent-fixer
 kubectl create namespace $NS --dry-run=client -o yaml | kubectl apply -f - >/dev/null
 sed "s/namespace: shop /namespace: $NS /" deploy/rbac/fixer-binding.example.yaml | kubectl apply -f - >/dev/null
 
-# 80 MB of memory with a 64Mi limit: OOMKilled. After the agent doubles the limit to 128Mi it fits.
+# 80 MB of memory with a 64Mi limit: OOMKilled. The agent raises it to 256Mi (double, minimum 256Mi), which fits.
 cat > /tmp/oomtest.json <<'MANIFEST'
 {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"oomtest","namespace":"e2e"},
  "spec":{"replicas":1,"selector":{"matchLabels":{"app":"oomtest"}},
@@ -40,7 +40,7 @@ grep -q "oom_killed" /tmp/e2e.out || { echo "FAIL: agent did not report oom_kill
 grep -q "successfully rolled out" /tmp/e2e.out || { echo "FAIL: rollout did not complete"; exit 1; }
 
 limit=$(kubectl -n $NS get deployment oomtest -o jsonpath='{.spec.template.spec.containers[0].resources.limits.memory}')
-[ "$limit" = "128Mi" ] || { echo "FAIL: expected limit 128Mi, got '$limit'"; exit 1; }
+[ "$limit" = "256Mi" ] || { echo "FAIL: expected limit 256Mi, got '$limit'"; exit 1; }
 
 echo "waiting for the pod to stay up ..."
 sleep 20

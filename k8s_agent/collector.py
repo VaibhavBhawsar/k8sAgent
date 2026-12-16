@@ -84,7 +84,10 @@ def collect_live(namespace: str | None, app: str | None = None, tail: int = 50, 
             if st.get("restartCount", 0) > 0:
                 args.append("--previous")
             try:
-                logs[f"{name}/{st['name']}"] = _run_readonly(args, reader_sa)
+                text = _run_readonly(args, reader_sa)
             except RuntimeError:
-                pass
+                continue
+            if text.startswith("unable to retrieve container logs"):  # kubectl error text, not app output
+                continue
+            logs[f"{name}/{st['name']}"] = text
     return {"namespace": namespace or "*", "pods": pods, "events": events, "logs": logs}
