@@ -34,6 +34,11 @@ case "$reason" in
   *) echo "FAIL: pod never OOMKilled (last reason: '$reason')"; kubectl -n $NS describe pods | tail -30; exit 1;;
 esac
 
+echo "=== scan finds the broken pod on its own (no question, no terminal: any fix prompt is declined) ==="
+python -m k8s_agent.cli scan -n $NS --no-ai < /dev/null | tee /tmp/e2e-scan.out || true
+grep -q "oom_killed" /tmp/e2e-scan.out || { echo "FAIL: scan did not find the OOM pod"; exit 1; }
+grep -q "skipped: not approved" /tmp/e2e-scan.out || { echo "FAIL: fix was not declined without a terminal"; exit 1; }
+
 echo "=== agent run (reader SA for reads, fixer SA for the fix) ==="
 echo y | python -m k8s_agent.cli "why is oomtest crashing?" -n $NS --no-ai | tee /tmp/e2e.out
 grep -q "oom_killed" /tmp/e2e.out || { echo "FAIL: agent did not report oom_killed"; exit 1; }
@@ -48,6 +53,10 @@ ready=$(kubectl -n $NS get pods -l app=oomtest -o jsonpath='{.items[*].status.co
 restarts=$(kubectl -n $NS get pods -l app=oomtest -o jsonpath='{.items[*].status.containerStatuses[0].restartCount}')
 echo "ready=$ready restarts=$restarts"
 [ "$(echo "$ready" | tr ' ' '\n' | sort -u | xargs)" = "true" ] || { echo "FAIL: pod not Ready after fix"; exit 1; }
+
+echo "=== scan again: the old pod is gone and the new one is healthy ==="
+python -m k8s_agent.cli scan -n $NS --no-ai < /dev/null | tee /tmp/e2e-scan2.out
+grep -q "No problems found" /tmp/e2e-scan2.out || { echo "FAIL: scan still reports problems after the fix"; exit 1; }
 
 python -m k8s_agent.cli audit verify
 python -m k8s_agent.cli audit show -n 10
