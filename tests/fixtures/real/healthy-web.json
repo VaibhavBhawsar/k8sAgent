@@ -1,0 +1,445 @@
+{
+  "expected": "healthy",
+  "name": "healthy-web",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:17Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "healthy-web-7767694847-426nx",
+          "namespace": "shop",
+          "resourceVersion": "799",
+          "uid": "ded0a52a-81f8-47a8-b9f8-1e499499f3db"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:17Z",
+        "message": "Successfully assigned shop/healthy-web-7767694847-426nx to k8sagent-worker",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "healthy-web-7767694847-426nx.18f1ac4dfc37ff7a",
+          "namespace": "shop",
+          "resourceVersion": "814",
+          "uid": "215d9cec-6aea-4620-b051-fd3f35f086c2"
+        },
+        "reason": "Scheduled",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:18Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{healthy-web}",
+          "kind": "Pod",
+          "name": "healthy-web-7767694847-426nx",
+          "namespace": "shop",
+          "resourceVersion": "806",
+          "uid": "ded0a52a-81f8-47a8-b9f8-1e499499f3db"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:18Z",
+        "message": "Pulling image \"nginx:1.27-alpine\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:18Z",
+          "name": "healthy-web-7767694847-426nx.18f1ac4e3313b4f8",
+          "namespace": "shop",
+          "resourceVersion": "837",
+          "uid": "f25b5e2a-5d14-4db2-bcf3-10e4dbcf2e22"
+        },
+        "reason": "Pulling",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:22Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{healthy-web}",
+          "kind": "Pod",
+          "name": "healthy-web-7767694847-426nx",
+          "namespace": "shop",
+          "resourceVersion": "806",
+          "uid": "ded0a52a-81f8-47a8-b9f8-1e499499f3db"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:22Z",
+        "message": "Successfully pulled image \"nginx:1.27-alpine\" in 296ms (4.747s including waiting). Image size: 20984244 bytes.",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:22Z",
+          "name": "healthy-web-7767694847-426nx.18f1ac4f4e0b1aef",
+          "namespace": "shop",
+          "resourceVersion": "917",
+          "uid": "61faf3c6-efc6-4e64-9b60-fb170a35e1d7"
+        },
+        "reason": "Pulled",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:22Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{healthy-web}",
+          "kind": "Pod",
+          "name": "healthy-web-7767694847-426nx",
+          "namespace": "shop",
+          "resourceVersion": "806",
+          "uid": "ded0a52a-81f8-47a8-b9f8-1e499499f3db"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:22Z",
+        "message": "Container created",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:22Z",
+          "name": "healthy-web-7767694847-426nx.18f1ac4f4eb21fcd",
+          "namespace": "shop",
+          "resourceVersion": "918",
+          "uid": "ce2ee289-de2a-4166-b5b2-4ac112aff6e5"
+        },
+        "reason": "Created",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:22Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{healthy-web}",
+          "kind": "Pod",
+          "name": "healthy-web-7767694847-426nx",
+          "namespace": "shop",
+          "resourceVersion": "806",
+          "uid": "ded0a52a-81f8-47a8-b9f8-1e499499f3db"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:22Z",
+        "message": "Container started",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:22Z",
+          "name": "healthy-web-7767694847-426nx.18f1ac4f5357199f",
+          "namespace": "shop",
+          "resourceVersion": "919",
+          "uid": "540f38e1-02ef-47a6-87e9-f0c8c09768dd"
+        },
+        "reason": "Started",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:16Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "healthy-web-7767694847",
+          "namespace": "shop",
+          "resourceVersion": "791",
+          "uid": "06de9cf7-e74c-409d-866f-4acfbeda42ef"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:16Z",
+        "message": "Created pod: healthy-web-7767694847-426nx",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "healthy-web-7767694847.18f1ac4dea29a07c",
+          "namespace": "shop",
+          "resourceVersion": "813",
+          "uid": "40abdb8a-247b-4a0e-8aad-aec144557301"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {
+      "healthy-web-7767694847-426nx/healthy-web": "/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration\n/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh\n10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf\n10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf\n/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh\n/docker-entrypoint.sh: Configuration complete; ready for start up\n2026/12/16 07:46:23 [notice] 1#1: using the \"epoll\" event method\n2026/12/16 07:46:23 [notice] 1#1: nginx/1.27.5\n2026/12/16 07:46:23 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0) \n2026/12/16 07:46:23 [notice] 1#1: OS: Linux 7.0.0-1020-azure\n2026/12/16 07:46:23 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 2147483584:2147483584\n2026/12/16 07:46:23 [notice] 1#1: start worker processes\n2026/12/16 07:46:23 [notice] 1#1: start worker process 37\n2026/12/16 07:46:23 [notice] 1#1: start worker process 38\n2026/12/16 07:46:23 [notice] 1#1: start worker process 39\n2026/12/16 07:46:23 [notice] 1#1: start worker process 40\n10.244.1.1 - - [16/Dec/2026:07:46:23 +0000] \"GET / HTTP/1.1\" 200 615 \"-\" \"kube-probe/1.35\" \"-\"\n10.244.1.1 - - [16/Dec/2026:07:46:25 +0000] \"GET / HTTP/1.1\" 200 615 \"-\" \"kube-probe/1.35\" \"-\"\n10.244.1.1 - - [16/Dec/2026:07:46:27 +0000] \"GET / HTTP/1.1\" 200 615 \"-\" \"kube-probe/1.35\" \"-\"\n10.244.1.1 - - [16/Dec/2026:07:46:29 +0000] \"GET / HTTP/1.1\" 200 615 \"-\" \"kube-probe/1.35\" \"-\"\n10.244.1.1 - - [16/Dec/2026:07:46:31 +0000] \"GET / HTTP/1.1\" 200 615 \"-\" \"kube-probe/1.35\" \"-\"\n10.244.1.1 - - [16/Dec/2026:07:46:33 +0000] \"GET / HTTP/1.1\" 200 615 \"-\" \"kube-probe/1.35\" \"-\"\n10.244.1.1 - - [16/Dec/2026:07:46:35 +0000] \"GET / HTTP/1.1\" 200 615 \"-\" \"kube-probe/1.35\" \"-\"\n10.244.1.1 - - [16/Dec/2026:07:46:37 +0000] \"GET / HTTP/1.1\" 200 615 \"-\" \"kube-probe/1.35\" \"-\"\n"
+    },
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:16Z",
+          "generateName": "healthy-web-7767694847-",
+          "generation": 1,
+          "labels": {
+            "app": "healthy-web",
+            "pod-template-hash": "7767694847"
+          },
+          "name": "healthy-web-7767694847-426nx",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "healthy-web-7767694847",
+              "uid": "06de9cf7-e74c-409d-866f-4acfbeda42ef"
+            }
+          ],
+          "resourceVersion": "927",
+          "uid": "ded0a52a-81f8-47a8-b9f8-1e499499f3db"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "nginx:1.27-alpine",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "healthy-web",
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/",
+                  "port": 80,
+                  "scheme": "HTTP"
+                },
+                "initialDelaySeconds": 1,
+                "periodSeconds": 2,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-7dww5",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "k8sagent-worker",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-7dww5",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:23Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:17Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:23Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:23Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:16Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "16Mi"
+              },
+              "containerID": "containerd://32ffd8751e136ae05bfba241d152c2e131bd211a7064c2464b0693159ceb6fa4",
+              "image": "docker.io/library/nginx:1.27-alpine",
+              "imageID": "docker.io/library/nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10",
+              "lastState": {},
+              "name": "healthy-web",
+              "ready": true,
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-12-16T07:46:22Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 0,
+                  "supplementalGroups": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    10,
+                    11,
+                    20,
+                    26,
+                    27
+                  ],
+                  "uid": 0
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-7dww5",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "172.18.0.3",
+          "hostIPs": [
+            {
+              "ip": "172.18.0.3"
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Running",
+          "podIP": "10.244.1.16",
+          "podIPs": [
+            {
+              "ip": "10.244.1.16"
+            }
+          ],
+          "qosClass": "Burstable",
+          "startTime": "2026-12-16T07:46:17Z"
+        }
+      }
+    ]
+  }
+}

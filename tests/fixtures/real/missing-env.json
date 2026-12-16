@@ -1,0 +1,509 @@
+{
+  "expected": "app_crash",
+  "name": "missing-env",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "missing-env-79f4cf588b-5c656",
+          "namespace": "shop",
+          "resourceVersion": "648",
+          "uid": "023be976-fc35-417b-ad48-8f83c51dab30"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:14Z",
+        "message": "Successfully assigned shop/missing-env-79f4cf588b-5c656 to k8sagent-worker",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "missing-env-79f4cf588b-5c656.18f1ac4d3ea60fc0",
+          "namespace": "shop",
+          "resourceVersion": "652",
+          "uid": "4b39496b-2f5c-4bc8-8fcd-f2c3ee998d2e"
+        },
+        "reason": "Scheduled",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{missing-env}",
+          "kind": "Pod",
+          "name": "missing-env-79f4cf588b-5c656",
+          "namespace": "shop",
+          "resourceVersion": "650",
+          "uid": "023be976-fc35-417b-ad48-8f83c51dab30"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:14Z",
+        "message": "Pulling image \"busybox:1.36\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "missing-env-79f4cf588b-5c656.18f1ac4d5b0bc246",
+          "namespace": "shop",
+          "resourceVersion": "685",
+          "uid": "c0001fda-66ac-4b7f-bd5f-ca69f910b153"
+        },
+        "reason": "Pulling",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:19Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{missing-env}",
+          "kind": "Pod",
+          "name": "missing-env-79f4cf588b-5c656",
+          "namespace": "shop",
+          "resourceVersion": "650",
+          "uid": "023be976-fc35-417b-ad48-8f83c51dab30"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:19Z",
+        "message": "Successfully pulled image \"busybox:1.36\" in 345ms (5.038s including waiting). Image size: 2217006 bytes.",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:19Z",
+          "name": "missing-env-79f4cf588b-5c656.18f1ac4e8768b65b",
+          "namespace": "shop",
+          "resourceVersion": "873",
+          "uid": "ddf8ba4d-e0ec-4163-bf93-010e9dd43e26"
+        },
+        "reason": "Pulled",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:19Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{missing-env}",
+          "kind": "Pod",
+          "name": "missing-env-79f4cf588b-5c656",
+          "namespace": "shop",
+          "resourceVersion": "650",
+          "uid": "023be976-fc35-417b-ad48-8f83c51dab30"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:33Z",
+        "message": "Container created",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:19Z",
+          "name": "missing-env-79f4cf588b-5c656.18f1ac4e88566549",
+          "namespace": "shop",
+          "resourceVersion": "1015",
+          "uid": "e48f7f6e-0150-4729-8fc1-fe53eeaac474"
+        },
+        "reason": "Created",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:19Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{missing-env}",
+          "kind": "Pod",
+          "name": "missing-env-79f4cf588b-5c656",
+          "namespace": "shop",
+          "resourceVersion": "650",
+          "uid": "023be976-fc35-417b-ad48-8f83c51dab30"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:33Z",
+        "message": "Container started",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:19Z",
+          "name": "missing-env-79f4cf588b-5c656.18f1ac4e8fd63e9b",
+          "namespace": "shop",
+          "resourceVersion": "1016",
+          "uid": "d8876155-1d4c-4ebe-91f7-08981831f281"
+        },
+        "reason": "Started",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:20Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{missing-env}",
+          "kind": "Pod",
+          "name": "missing-env-79f4cf588b-5c656",
+          "namespace": "shop",
+          "resourceVersion": "650",
+          "uid": "023be976-fc35-417b-ad48-8f83c51dab30"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:33Z",
+        "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:20Z",
+          "name": "missing-env-79f4cf588b-5c656.18f1ac4ec1d7893f",
+          "namespace": "shop",
+          "resourceVersion": "1012",
+          "uid": "1191ba65-47a5-4533-b987-c0f9e8e4d109"
+        },
+        "reason": "Pulled",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:21Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{missing-env}",
+          "kind": "Pod",
+          "name": "missing-env-79f4cf588b-5c656",
+          "namespace": "shop",
+          "resourceVersion": "650",
+          "uid": "023be976-fc35-417b-ad48-8f83c51dab30"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:33Z",
+        "message": "Back-off restarting failed container missing-env in pod missing-env-79f4cf588b-5c656_shop(023be976-fc35-417b-ad48-8f83c51dab30)",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:21Z",
+          "name": "missing-env-79f4cf588b-5c656.18f1ac4efdf0e55f",
+          "namespace": "shop",
+          "resourceVersion": "1017",
+          "uid": "9f3d5f15-f9d3-48e5-b0a3-54b08588a263"
+        },
+        "reason": "BackOff",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "missing-env-79f4cf588b",
+          "namespace": "shop",
+          "resourceVersion": "647",
+          "uid": "93d97201-64aa-4b59-b5b5-d6a8e83c477d"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:14Z",
+        "message": "Created pod: missing-env-79f4cf588b-5c656",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "missing-env-79f4cf588b.18f1ac4d3e2ed77c",
+          "namespace": "shop",
+          "resourceVersion": "649",
+          "uid": "cc8a2a9d-19cf-4c37-bf4f-7d8c899ed80d"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {},
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "generateName": "missing-env-79f4cf588b-",
+          "generation": 1,
+          "labels": {
+            "app": "missing-env",
+            "pod-template-hash": "79f4cf588b"
+          },
+          "name": "missing-env-79f4cf588b-5c656",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "missing-env-79f4cf588b",
+              "uid": "93d97201-64aa-4b59-b5b5-d6a8e83c477d"
+            }
+          ],
+          "resourceVersion": "1018",
+          "uid": "023be976-fc35-417b-ad48-8f83c51dab30"
+        },
+        "spec": {
+          "containers": [
+            {
+              "command": [
+                "sh",
+                "-c",
+                "echo \"Traceback (most recent call last):\"; echo \"KeyError: REDIS_URL\"; exit 2"
+              ],
+              "image": "busybox:1.36",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "missing-env",
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-ncskg",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "k8sagent-worker",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-ncskg",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:20Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:14Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:14Z",
+              "message": "containers with unready status: [missing-env]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:14Z",
+              "message": "containers with unready status: [missing-env]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:14Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "16Mi"
+              },
+              "containerID": "containerd://e6f1e1e6aaae219fe03db713036700ca2439aa1b9b0efa970dfbf7d9fbcf2e80",
+              "image": "docker.io/library/busybox:1.36",
+              "imageID": "docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+              "lastState": {
+                "terminated": {
+                  "containerID": "containerd://cf5c89f7285734dd41e9d53e75c34efc5fd2fda281dba1070821a61f48b43ed6",
+                  "exitCode": 2,
+                  "finishedAt": "2026-12-16T07:46:20Z",
+                  "reason": "Error",
+                  "startedAt": "2026-12-16T07:46:20Z"
+                }
+              },
+              "name": "missing-env",
+              "ready": false,
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "restartCount": 2,
+              "started": false,
+              "state": {
+                "terminated": {
+                  "containerID": "containerd://e6f1e1e6aaae219fe03db713036700ca2439aa1b9b0efa970dfbf7d9fbcf2e80",
+                  "exitCode": 2,
+                  "finishedAt": "2026-12-16T07:46:33Z",
+                  "reason": "Error",
+                  "startedAt": "2026-12-16T07:46:33Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 0,
+                  "supplementalGroups": [
+                    0,
+                    10
+                  ],
+                  "uid": 0
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-ncskg",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "172.18.0.3",
+          "hostIPs": [
+            {
+              "ip": "172.18.0.3"
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Running",
+          "podIP": "10.244.1.10",
+          "podIPs": [
+            {
+              "ip": "10.244.1.10"
+            }
+          ],
+          "qosClass": "Burstable",
+          "startTime": "2026-12-16T07:46:14Z"
+        }
+      }
+    ]
+  }
+}

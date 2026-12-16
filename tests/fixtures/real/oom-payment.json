@@ -1,0 +1,521 @@
+{
+  "expected": "oom_killed",
+  "name": "oom-payment",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:12Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "oom-payment-d97fb669c-h2dn6",
+          "namespace": "shop",
+          "resourceVersion": "539",
+          "uid": "e5e9e63d-da68-4243-a0de-ef5f4b7c1571"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:12Z",
+        "message": "Successfully assigned shop/oom-payment-d97fb669c-h2dn6 to k8sagent-worker",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:12Z",
+          "name": "oom-payment-d97fb669c-h2dn6.18f1ac4cfb114ae5",
+          "namespace": "shop",
+          "resourceVersion": "545",
+          "uid": "12530344-d165-4540-bb51-4def9f7e39a0"
+        },
+        "reason": "Scheduled",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{oom-payment}",
+          "kind": "Pod",
+          "name": "oom-payment-d97fb669c-h2dn6",
+          "namespace": "shop",
+          "resourceVersion": "542",
+          "uid": "e5e9e63d-da68-4243-a0de-ef5f4b7c1571"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:13Z",
+        "message": "Pulling image \"python:3.12-alpine\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "oom-payment-d97fb669c-h2dn6.18f1ac4d17d808cf",
+          "namespace": "shop",
+          "resourceVersion": "589",
+          "uid": "c49f5f43-d55c-4061-95cc-f3d8b155008b"
+        },
+        "reason": "Pulling",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:15Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{oom-payment}",
+          "kind": "Pod",
+          "name": "oom-payment-d97fb669c-h2dn6",
+          "namespace": "shop",
+          "resourceVersion": "542",
+          "uid": "e5e9e63d-da68-4243-a0de-ef5f4b7c1571"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:15Z",
+        "message": "Successfully pulled image \"python:3.12-alpine\" in 1.991s (1.991s including waiting). Image size: 18099405 bytes.",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "name": "oom-payment-d97fb669c-h2dn6.18f1ac4d8e8b1ed4",
+          "namespace": "shop",
+          "resourceVersion": "735",
+          "uid": "3a0fea0d-5b12-41b6-93c9-3843d8ba2164"
+        },
+        "reason": "Pulled",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:15Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{oom-payment}",
+          "kind": "Pod",
+          "name": "oom-payment-d97fb669c-h2dn6",
+          "namespace": "shop",
+          "resourceVersion": "542",
+          "uid": "e5e9e63d-da68-4243-a0de-ef5f4b7c1571"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:32Z",
+        "message": "Container created",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "name": "oom-payment-d97fb669c-h2dn6.18f1ac4d8f692332",
+          "namespace": "shop",
+          "resourceVersion": "1001",
+          "uid": "b699bc19-de22-43aa-8c46-d391cac56a48"
+        },
+        "reason": "Created",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:15Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{oom-payment}",
+          "kind": "Pod",
+          "name": "oom-payment-d97fb669c-h2dn6",
+          "namespace": "shop",
+          "resourceVersion": "542",
+          "uid": "e5e9e63d-da68-4243-a0de-ef5f4b7c1571"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:32Z",
+        "message": "Container started",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "name": "oom-payment-d97fb669c-h2dn6.18f1ac4d950e9740",
+          "namespace": "shop",
+          "resourceVersion": "1003",
+          "uid": "b32980c6-d169-40ec-8331-46f51b0cc04e"
+        },
+        "reason": "Started",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:18Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{oom-payment}",
+          "kind": "Pod",
+          "name": "oom-payment-d97fb669c-h2dn6",
+          "namespace": "shop",
+          "resourceVersion": "542",
+          "uid": "e5e9e63d-da68-4243-a0de-ef5f4b7c1571"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:32Z",
+        "message": "Container image \"python:3.12-alpine\" already present on machine and can be accessed by the pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:18Z",
+          "name": "oom-payment-d97fb669c-h2dn6.18f1ac4e484df006",
+          "namespace": "shop",
+          "resourceVersion": "996",
+          "uid": "8a8143b0-f03b-4406-9276-0e50a069ff1c"
+        },
+        "reason": "Pulled",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:19Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{oom-payment}",
+          "kind": "Pod",
+          "name": "oom-payment-d97fb669c-h2dn6",
+          "namespace": "shop",
+          "resourceVersion": "542",
+          "uid": "e5e9e63d-da68-4243-a0de-ef5f4b7c1571"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:32Z",
+        "message": "Back-off restarting failed container oom-payment in pod oom-payment-d97fb669c-h2dn6_shop(e5e9e63d-da68-4243-a0de-ef5f4b7c1571)",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:19Z",
+          "name": "oom-payment-d97fb669c-h2dn6.18f1ac4e854d56f1",
+          "namespace": "shop",
+          "resourceVersion": "1005",
+          "uid": "19229ef0-1ed1-487e-a19a-d60866b083f2"
+        },
+        "reason": "BackOff",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:12Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "oom-payment-d97fb669c",
+          "namespace": "shop",
+          "resourceVersion": "536",
+          "uid": "ba65031e-f489-4c42-873b-56849c1379c9"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:12Z",
+        "message": "Created pod: oom-payment-d97fb669c-h2dn6",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:12Z",
+          "name": "oom-payment-d97fb669c.18f1ac4cf9877e58",
+          "namespace": "shop",
+          "resourceVersion": "541",
+          "uid": "3fa905b1-d718-4115-ae91-7e579414d797"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {},
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:12Z",
+          "generateName": "oom-payment-d97fb669c-",
+          "generation": 1,
+          "labels": {
+            "app": "oom-payment",
+            "pod-template-hash": "d97fb669c"
+          },
+          "name": "oom-payment-d97fb669c-h2dn6",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "oom-payment-d97fb669c",
+              "uid": "ba65031e-f489-4c42-873b-56849c1379c9"
+            }
+          ],
+          "resourceVersion": "1006",
+          "uid": "e5e9e63d-da68-4243-a0de-ef5f4b7c1571"
+        },
+        "spec": {
+          "containers": [
+            {
+              "command": [
+                "python",
+                "-c",
+                "import time; a=b'a'*(300*1024*1024); time.sleep(600)"
+              ],
+              "image": "python:3.12-alpine",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "oom-payment",
+              "resources": {
+                "limits": {
+                  "memory": "64Mi"
+                },
+                "requests": {
+                  "memory": "32Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-5dch9",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "k8sagent-worker",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-5dch9",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:16Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:12Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:18Z",
+              "message": "containers with unready status: [oom-payment]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:18Z",
+              "message": "containers with unready status: [oom-payment]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:12Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "allocatedResources": {
+                "memory": "32Mi"
+              },
+              "containerID": "containerd://7689524f55be046ae631fa4b75e00bda329819cdc1b0060d6bca377d9f02871a",
+              "image": "docker.io/library/python:3.12-alpine",
+              "imageID": "docker.io/library/python@sha256:7e8fa302a22b218fe786f6ec9eb7c04398282d58c6b95cc43147aad869d295b5",
+              "lastState": {
+                "terminated": {
+                  "containerID": "containerd://c7251a15623d44c70d62a0668a40fde00f3631f6775b37d47aa881aa553f1c33",
+                  "exitCode": 137,
+                  "finishedAt": "2026-12-16T07:46:18Z",
+                  "reason": "OOMKilled",
+                  "startedAt": "2026-12-16T07:46:18Z"
+                }
+              },
+              "name": "oom-payment",
+              "ready": false,
+              "resources": {
+                "limits": {
+                  "memory": "64Mi"
+                },
+                "requests": {
+                  "memory": "32Mi"
+                }
+              },
+              "restartCount": 2,
+              "started": false,
+              "state": {
+                "terminated": {
+                  "containerID": "containerd://7689524f55be046ae631fa4b75e00bda329819cdc1b0060d6bca377d9f02871a",
+                  "exitCode": 137,
+                  "finishedAt": "2026-12-16T07:46:32Z",
+                  "reason": "OOMKilled",
+                  "startedAt": "2026-12-16T07:46:32Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 0,
+                  "supplementalGroups": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    10,
+                    11,
+                    20,
+                    26,
+                    27
+                  ],
+                  "uid": 0
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-5dch9",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "172.18.0.3",
+          "hostIPs": [
+            {
+              "ip": "172.18.0.3"
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Running",
+          "podIP": "10.244.1.2",
+          "podIPs": [
+            {
+              "ip": "10.244.1.2"
+            }
+          ],
+          "qosClass": "Burstable",
+          "startTime": "2026-12-16T07:46:12Z"
+        }
+      }
+    ]
+  }
+}

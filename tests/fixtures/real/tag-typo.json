@@ -1,0 +1,439 @@
+{
+  "expected": "image_tag_not_found",
+  "name": "tag-typo",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "tag-typo-7f9c8fb475-hpv9t",
+          "namespace": "shop",
+          "resourceVersion": "579",
+          "uid": "2b0bc261-c782-4373-bcd0-17197ec98b6f"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:13Z",
+        "message": "Successfully assigned shop/tag-typo-7f9c8fb475-hpv9t to k8sagent-worker",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "tag-typo-7f9c8fb475-hpv9t.18f1ac4d0fce2870",
+          "namespace": "shop",
+          "resourceVersion": "585",
+          "uid": "91810f1c-25a1-4a50-884a-b00207d2c836"
+        },
+        "reason": "Scheduled",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{tag-typo}",
+          "kind": "Pod",
+          "name": "tag-typo-7f9c8fb475-hpv9t",
+          "namespace": "shop",
+          "resourceVersion": "581",
+          "uid": "2b0bc261-c782-4373-bcd0-17197ec98b6f"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:31Z",
+        "message": "Pulling image \"busybox:no-such-tag-k8sagent\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "tag-typo-7f9c8fb475-hpv9t.18f1ac4d2bf1f3e8",
+          "namespace": "shop",
+          "resourceVersion": "987",
+          "uid": "876dafcd-7a95-4fa0-a4b4-e05d23818fc9"
+        },
+        "reason": "Pulling",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:16Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{tag-typo}",
+          "kind": "Pod",
+          "name": "tag-typo-7f9c8fb475-hpv9t",
+          "namespace": "shop",
+          "resourceVersion": "581",
+          "uid": "2b0bc261-c782-4373-bcd0-17197ec98b6f"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:31Z",
+        "message": "Failed to pull image \"busybox:no-such-tag-k8sagent\": rpc error: code = NotFound desc = failed to pull and unpack image \"docker.io/library/busybox:no-such-tag-k8sagent\": failed to resolve reference \"docker.io/library/busybox:no-such-tag-k8sagent\": docker.io/library/busybox:no-such-tag-k8sagent: not found",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:16Z",
+          "name": "tag-typo-7f9c8fb475-hpv9t.18f1ac4dd8e99df1",
+          "namespace": "shop",
+          "resourceVersion": "992",
+          "uid": "43b83713-785d-4e78-b3ff-29b99797b9ea"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:16Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{tag-typo}",
+          "kind": "Pod",
+          "name": "tag-typo-7f9c8fb475-hpv9t",
+          "namespace": "shop",
+          "resourceVersion": "581",
+          "uid": "2b0bc261-c782-4373-bcd0-17197ec98b6f"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:31Z",
+        "message": "Error: ErrImagePull",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:16Z",
+          "name": "tag-typo-7f9c8fb475-hpv9t.18f1ac4dd90c3215",
+          "namespace": "shop",
+          "resourceVersion": "993",
+          "uid": "7a24ac22-4075-4cd7-9635-9ea6eebaa369"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:17Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{tag-typo}",
+          "kind": "Pod",
+          "name": "tag-typo-7f9c8fb475-hpv9t",
+          "namespace": "shop",
+          "resourceVersion": "581",
+          "uid": "2b0bc261-c782-4373-bcd0-17197ec98b6f"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:45Z",
+        "message": "Back-off pulling image \"busybox:no-such-tag-k8sagent\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "tag-typo-7f9c8fb475-hpv9t.18f1ac4e0c72f23f",
+          "namespace": "shop",
+          "resourceVersion": "1069",
+          "uid": "22fc80df-2dbc-452a-bf20-0209ebba1e9b"
+        },
+        "reason": "BackOff",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:17Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{tag-typo}",
+          "kind": "Pod",
+          "name": "tag-typo-7f9c8fb475-hpv9t",
+          "namespace": "shop",
+          "resourceVersion": "581",
+          "uid": "2b0bc261-c782-4373-bcd0-17197ec98b6f"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:45Z",
+        "message": "Error: ImagePullBackOff",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "tag-typo-7f9c8fb475-hpv9t.18f1ac4e0c73b79a",
+          "namespace": "shop",
+          "resourceVersion": "1070",
+          "uid": "74ff77b8-c4cf-4c50-8aa8-a1ecdaa5cc21"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "tag-typo-7f9c8fb475",
+          "namespace": "shop",
+          "resourceVersion": "576",
+          "uid": "e79a46fd-7741-4e05-957e-2b7096e21589"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:13Z",
+        "message": "Created pod: tag-typo-7f9c8fb475-hpv9t",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "tag-typo-7f9c8fb475.18f1ac4d0f30ddce",
+          "namespace": "shop",
+          "resourceVersion": "582",
+          "uid": "12c46355-be2a-42fe-b062-967c5f687a36"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {},
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "generateName": "tag-typo-7f9c8fb475-",
+          "generation": 1,
+          "labels": {
+            "app": "tag-typo",
+            "pod-template-hash": "7f9c8fb475"
+          },
+          "name": "tag-typo-7f9c8fb475-hpv9t",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "tag-typo-7f9c8fb475",
+              "uid": "e79a46fd-7741-4e05-957e-2b7096e21589"
+            }
+          ],
+          "resourceVersion": "986",
+          "uid": "2b0bc261-c782-4373-bcd0-17197ec98b6f"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "busybox:no-such-tag-k8sagent",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "tag-typo",
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-htpwc",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "k8sagent-worker",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-htpwc",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:17Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "message": "containers with unready status: [tag-typo]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "message": "containers with unready status: [tag-typo]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "image": "busybox:no-such-tag-k8sagent",
+              "imageID": "",
+              "lastState": {},
+              "name": "tag-typo",
+              "ready": false,
+              "restartCount": 0,
+              "started": false,
+              "state": {
+                "waiting": {
+                  "message": "Back-off pulling image \"busybox:no-such-tag-k8sagent\": ErrImagePull: rpc error: code = NotFound desc = failed to pull and unpack image \"docker.io/library/busybox:no-such-tag-k8sagent\": failed to resolve reference \"docker.io/library/busybox:no-such-tag-k8sagent\": docker.io/library/busybox:no-such-tag-k8sagent: not found",
+                  "reason": "ImagePullBackOff"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-htpwc",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "172.18.0.3",
+          "hostIPs": [
+            {
+              "ip": "172.18.0.3"
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Pending",
+          "podIP": "10.244.1.5",
+          "podIPs": [
+            {
+              "ip": "10.244.1.5"
+            }
+          ],
+          "qosClass": "Burstable",
+          "startTime": "2026-12-16T07:46:13Z"
+        }
+      }
+    ]
+  }
+}

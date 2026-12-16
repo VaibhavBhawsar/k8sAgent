@@ -1,0 +1,203 @@
+{
+  "expected": "unschedulable_cpu",
+  "name": "pending-cpu",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "pending-cpu-647c4484d5-cllfl",
+          "namespace": "shop",
+          "resourceVersion": "689",
+          "uid": "7dbd355e-33cf-4b4a-826e-f5ae63784262"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:14Z",
+        "message": "0/2 nodes are available: 1 Insufficient cpu, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "pending-cpu-647c4484d5-cllfl.18f1ac4d5f28b770",
+          "namespace": "shop",
+          "resourceVersion": "690",
+          "uid": "1d5e65d5-7549-4e20-97f0-0ad565545dc7"
+        },
+        "reason": "FailedScheduling",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "pending-cpu-647c4484d5",
+          "namespace": "shop",
+          "resourceVersion": "686",
+          "uid": "5c354066-bba2-4639-bfec-dd610ae19ce5"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:14Z",
+        "message": "Created pod: pending-cpu-647c4484d5-cllfl",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "pending-cpu-647c4484d5.18f1ac4d5f1ed5f9",
+          "namespace": "shop",
+          "resourceVersion": "694",
+          "uid": "b10072b8-35c1-44e4-b417-2989af283cbb"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {},
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "generateName": "pending-cpu-647c4484d5-",
+          "generation": 1,
+          "labels": {
+            "app": "pending-cpu",
+            "pod-template-hash": "647c4484d5"
+          },
+          "name": "pending-cpu-647c4484d5-cllfl",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "pending-cpu-647c4484d5",
+              "uid": "5c354066-bba2-4639-bfec-dd610ae19ce5"
+            }
+          ],
+          "resourceVersion": "691",
+          "uid": "7dbd355e-33cf-4b4a-826e-f5ae63784262"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "nginx:1.27-alpine",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "pending-cpu",
+              "resources": {
+                "requests": {
+                  "cpu": "1k"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-gwvq6",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-gwvq6",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:14Z",
+              "message": "0/2 nodes are available: 1 Insufficient cpu, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.",
+              "observedGeneration": 1,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "PodScheduled"
+            }
+          ],
+          "phase": "Pending",
+          "qosClass": "Burstable"
+        }
+      }
+    ]
+  }
+}

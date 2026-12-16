@@ -1,0 +1,507 @@
+{
+  "expected": "bad_command",
+  "name": "bad-command",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:15Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "bad-command-68b8f9454d-j7gl4",
+          "namespace": "shop",
+          "resourceVersion": "755",
+          "uid": "7d8358c6-e0f9-4495-9c22-06bb3e78b14e"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:15Z",
+        "message": "Successfully assigned shop/bad-command-68b8f9454d-j7gl4 to k8sagent-worker",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "name": "bad-command-68b8f9454d-j7gl4.18f1ac4daf7f98fb",
+          "namespace": "shop",
+          "resourceVersion": "768",
+          "uid": "165d84e5-ad17-44ae-aa64-19fd8bc28efa"
+        },
+        "reason": "Scheduled",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:18Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{bad-command}",
+          "kind": "Pod",
+          "name": "bad-command-68b8f9454d-j7gl4",
+          "namespace": "shop",
+          "resourceVersion": "763",
+          "uid": "7d8358c6-e0f9-4495-9c22-06bb3e78b14e"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:18Z",
+        "message": "Pulling image \"busybox:1.36\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:18Z",
+          "name": "bad-command-68b8f9454d-j7gl4.18f1ac4e32c3bc09",
+          "namespace": "shop",
+          "resourceVersion": "833",
+          "uid": "8cbb3eb7-aacb-4d09-a5a1-c895a993a496"
+        },
+        "reason": "Pulling",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:22Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{bad-command}",
+          "kind": "Pod",
+          "name": "bad-command-68b8f9454d-j7gl4",
+          "namespace": "shop",
+          "resourceVersion": "763",
+          "uid": "7d8358c6-e0f9-4495-9c22-06bb3e78b14e"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:22Z",
+        "message": "Successfully pulled image \"busybox:1.36\" in 301ms (4.039s including waiting). Image size: 2217006 bytes.",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:22Z",
+          "name": "bad-command-68b8f9454d-j7gl4.18f1ac4f238ff085",
+          "namespace": "shop",
+          "resourceVersion": "905",
+          "uid": "88542893-a174-4b23-be10-22f43f9a7ab9"
+        },
+        "reason": "Pulled",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:22Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{bad-command}",
+          "kind": "Pod",
+          "name": "bad-command-68b8f9454d-j7gl4",
+          "namespace": "shop",
+          "resourceVersion": "763",
+          "uid": "7d8358c6-e0f9-4495-9c22-06bb3e78b14e"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:37Z",
+        "message": "Container created",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:22Z",
+          "name": "bad-command-68b8f9454d-j7gl4.18f1ac4f244fb500",
+          "namespace": "shop",
+          "resourceVersion": "1029",
+          "uid": "6eafcae5-4c56-44fc-ae67-0ba9a5f94c2a"
+        },
+        "reason": "Created",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:22Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{bad-command}",
+          "kind": "Pod",
+          "name": "bad-command-68b8f9454d-j7gl4",
+          "namespace": "shop",
+          "resourceVersion": "763",
+          "uid": "7d8358c6-e0f9-4495-9c22-06bb3e78b14e"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:37Z",
+        "message": "Error: failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"/app/start.sh\": stat /app/start.sh: no such file or directory",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:22Z",
+          "name": "bad-command-68b8f9454d-j7gl4.18f1ac4f3bb37278",
+          "namespace": "shop",
+          "resourceVersion": "1030",
+          "uid": "35c6b8a3-9741-41d6-bfbe-68f68465916c"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:23Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{bad-command}",
+          "kind": "Pod",
+          "name": "bad-command-68b8f9454d-j7gl4",
+          "namespace": "shop",
+          "resourceVersion": "763",
+          "uid": "7d8358c6-e0f9-4495-9c22-06bb3e78b14e"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:37Z",
+        "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:23Z",
+          "name": "bad-command-68b8f9454d-j7gl4.18f1ac4f75edd97c",
+          "namespace": "shop",
+          "resourceVersion": "1028",
+          "uid": "7338d065-6507-4161-8c50-5e4256f88590"
+        },
+        "reason": "Pulled",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 3,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:24Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{bad-command}",
+          "kind": "Pod",
+          "name": "bad-command-68b8f9454d-j7gl4",
+          "namespace": "shop",
+          "resourceVersion": "763",
+          "uid": "7d8358c6-e0f9-4495-9c22-06bb3e78b14e"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:37Z",
+        "message": "Back-off restarting failed container bad-command in pod bad-command-68b8f9454d-j7gl4_shop(7d8358c6-e0f9-4495-9c22-06bb3e78b14e)",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:24Z",
+          "name": "bad-command-68b8f9454d-j7gl4.18f1ac4fb22db4a8",
+          "namespace": "shop",
+          "resourceVersion": "1031",
+          "uid": "09c2857b-ded1-4ff2-9862-4d7118960c3c"
+        },
+        "reason": "BackOff",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:15Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "bad-command-68b8f9454d",
+          "namespace": "shop",
+          "resourceVersion": "752",
+          "uid": "e6fbb393-688a-4c80-8c92-0f39e3c59df9"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:15Z",
+        "message": "Created pod: bad-command-68b8f9454d-j7gl4",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "name": "bad-command-68b8f9454d.18f1ac4dade9bb9d",
+          "namespace": "shop",
+          "resourceVersion": "764",
+          "uid": "118ee4da-ebf0-4a4b-82c2-bffb6fd357da"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {
+      "bad-command-68b8f9454d-j7gl4/bad-command": ""
+    },
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:15Z",
+          "generateName": "bad-command-68b8f9454d-",
+          "generation": 1,
+          "labels": {
+            "app": "bad-command",
+            "pod-template-hash": "68b8f9454d"
+          },
+          "name": "bad-command-68b8f9454d-j7gl4",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "bad-command-68b8f9454d",
+              "uid": "e6fbb393-688a-4c80-8c92-0f39e3c59df9"
+            }
+          ],
+          "resourceVersion": "1032",
+          "uid": "7d8358c6-e0f9-4495-9c22-06bb3e78b14e"
+        },
+        "spec": {
+          "containers": [
+            {
+              "command": [
+                "/app/start.sh"
+              ],
+              "image": "busybox:1.36",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "bad-command",
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-xqrg2",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "k8sagent-worker",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-xqrg2",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:23Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:15Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:15Z",
+              "message": "containers with unready status: [bad-command]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:15Z",
+              "message": "containers with unready status: [bad-command]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:15Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "16Mi"
+              },
+              "containerID": "containerd://92f4a0f7121d1a9e29706dad7249e9dd00a6c4e8b5c9d292a0ea44dc60255321",
+              "image": "docker.io/library/busybox:1.36",
+              "imageID": "docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+              "lastState": {
+                "terminated": {
+                  "containerID": "containerd://92f4a0f7121d1a9e29706dad7249e9dd00a6c4e8b5c9d292a0ea44dc60255321",
+                  "exitCode": 128,
+                  "finishedAt": "2026-12-16T07:46:37Z",
+                  "message": "failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"/app/start.sh\": stat /app/start.sh: no such file or directory",
+                  "reason": "StartError",
+                  "startedAt": "1970-01-01T00:00:00Z"
+                }
+              },
+              "name": "bad-command",
+              "ready": false,
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "restartCount": 2,
+              "started": false,
+              "state": {
+                "waiting": {
+                  "message": "failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"/app/start.sh\": stat /app/start.sh: no such file or directory",
+                  "reason": "RunContainerError"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 0,
+                  "supplementalGroups": [
+                    0,
+                    10
+                  ],
+                  "uid": 0
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-xqrg2",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "172.18.0.3",
+          "hostIPs": [
+            {
+              "ip": "172.18.0.3"
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Running",
+          "podIP": "10.244.1.15",
+          "podIPs": [
+            {
+              "ip": "10.244.1.15"
+            }
+          ],
+          "qosClass": "Burstable",
+          "startTime": "2026-12-16T07:46:15Z"
+        }
+      }
+    ]
+  }
+}

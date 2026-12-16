@@ -1,0 +1,439 @@
+{
+  "expected": "image_pull_denied",
+  "name": "registry-auth",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "registry-auth-67bb986c78-mfvnl",
+          "namespace": "shop",
+          "resourceVersion": "606",
+          "uid": "cab00a1c-9579-418b-9f06-4dc8fc199119"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:13Z",
+        "message": "Successfully assigned shop/registry-auth-67bb986c78-mfvnl to k8sagent-worker",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "registry-auth-67bb986c78-mfvnl.18f1ac4d21912b64",
+          "namespace": "shop",
+          "resourceVersion": "611",
+          "uid": "821e21ec-d425-40df-a84d-849095061f0c"
+        },
+        "reason": "Scheduled",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{registry-auth}",
+          "kind": "Pod",
+          "name": "registry-auth-67bb986c78-mfvnl",
+          "namespace": "shop",
+          "resourceVersion": "609",
+          "uid": "cab00a1c-9579-418b-9f06-4dc8fc199119"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:32Z",
+        "message": "Pulling image \"docker.io/k8sagent-private/billing:2.1\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "registry-auth-67bb986c78-mfvnl.18f1ac4d3b055af1",
+          "namespace": "shop",
+          "resourceVersion": "999",
+          "uid": "db113aae-5dba-4e2f-a65a-3b84885d1523"
+        },
+        "reason": "Pulling",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:18Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{registry-auth}",
+          "kind": "Pod",
+          "name": "registry-auth-67bb986c78-mfvnl",
+          "namespace": "shop",
+          "resourceVersion": "609",
+          "uid": "cab00a1c-9579-418b-9f06-4dc8fc199119"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:32Z",
+        "message": "Failed to pull image \"docker.io/k8sagent-private/billing:2.1\": failed to pull and unpack image \"docker.io/k8sagent-private/billing:2.1\": failed to resolve reference \"docker.io/k8sagent-private/billing:2.1\": pull access denied, repository does not exist or may require authorization: <redacted> message: insufficient_scope: authorization failed",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:18Z",
+          "name": "registry-auth-67bb986c78-mfvnl.18f1ac4e32c15a7f",
+          "namespace": "shop",
+          "resourceVersion": "1009",
+          "uid": "55be3d44-37e0-4525-9283-e90153e1c3ab"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 2,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:18Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{registry-auth}",
+          "kind": "Pod",
+          "name": "registry-auth-67bb986c78-mfvnl",
+          "namespace": "shop",
+          "resourceVersion": "609",
+          "uid": "cab00a1c-9579-418b-9f06-4dc8fc199119"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:32Z",
+        "message": "Error: ErrImagePull",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:18Z",
+          "name": "registry-auth-67bb986c78-mfvnl.18f1ac4e32ef9fb8",
+          "namespace": "shop",
+          "resourceVersion": "1010",
+          "uid": "1ed26cee-096b-4ea6-93d2-4aaa56b5d112"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:18Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{registry-auth}",
+          "kind": "Pod",
+          "name": "registry-auth-67bb986c78-mfvnl",
+          "namespace": "shop",
+          "resourceVersion": "609",
+          "uid": "cab00a1c-9579-418b-9f06-4dc8fc199119"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:18Z",
+        "message": "Back-off pulling image \"docker.io/k8sagent-private/billing:2.1\"",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:18Z",
+          "name": "registry-auth-67bb986c78-mfvnl.18f1ac4e490120fc",
+          "namespace": "shop",
+          "resourceVersion": "847",
+          "uid": "d03ed419-616c-481a-b9fe-ff12102f1196"
+        },
+        "reason": "BackOff",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Normal"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:18Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "fieldPath": "spec.containers{registry-auth}",
+          "kind": "Pod",
+          "name": "registry-auth-67bb986c78-mfvnl",
+          "namespace": "shop",
+          "resourceVersion": "609",
+          "uid": "cab00a1c-9579-418b-9f06-4dc8fc199119"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:18Z",
+        "message": "Error: ImagePullBackOff",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:18Z",
+          "name": "registry-auth-67bb986c78-mfvnl.18f1ac4e491a9d6d",
+          "namespace": "shop",
+          "resourceVersion": "849",
+          "uid": "ffc5b3fe-ac58-42f7-816d-85fd0617549f"
+        },
+        "reason": "Failed",
+        "reportingComponent": "kubelet",
+        "reportingInstance": "k8sagent-worker",
+        "source": {
+          "component": "kubelet",
+          "host": "k8sagent-worker"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:13Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "registry-auth-67bb986c78",
+          "namespace": "shop",
+          "resourceVersion": "604",
+          "uid": "172c47ee-f48e-437e-94f8-e00a8e2bde0b"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:13Z",
+        "message": "Created pod: registry-auth-67bb986c78-mfvnl",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "name": "registry-auth-67bb986c78.18f1ac4d20f18937",
+          "namespace": "shop",
+          "resourceVersion": "610",
+          "uid": "a63dbb55-c6a1-4c23-b79c-d42135a10b9d"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {},
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:13Z",
+          "generateName": "registry-auth-67bb986c78-",
+          "generation": 1,
+          "labels": {
+            "app": "registry-auth",
+            "pod-template-hash": "67bb986c78"
+          },
+          "name": "registry-auth-67bb986c78-mfvnl",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "registry-auth-67bb986c78",
+              "uid": "172c47ee-f48e-437e-94f8-e00a8e2bde0b"
+            }
+          ],
+          "resourceVersion": "1002",
+          "uid": "cab00a1c-9579-418b-9f06-4dc8fc199119"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "docker.io/k8sagent-private/billing:2.1",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "registry-auth",
+              "resources": {
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-8lbwf",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "k8sagent-worker",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-8lbwf",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:18Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "message": "containers with unready status: [registry-auth]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "message": "containers with unready status: [registry-auth]",
+              "observedGeneration": 1,
+              "reason": "ContainersNotReady",
+              "status": "False",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:13Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "image": "docker.io/k8sagent-private/billing:2.1",
+              "imageID": "",
+              "lastState": {},
+              "name": "registry-auth",
+              "ready": false,
+              "restartCount": 0,
+              "started": false,
+              "state": {
+                "waiting": {
+                  "message": "Back-off pulling image \"docker.io/k8sagent-private/billing:2.1\": ErrImagePull: failed to pull and unpack image \"docker.io/k8sagent-private/billing:2.1\": failed to resolve reference \"docker.io/k8sagent-private/billing:2.1\": pull access denied, repository does not exist or may require authorization: <redacted> message: insufficient_scope: authorization failed",
+                  "reason": "ImagePullBackOff"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-8lbwf",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "172.18.0.3",
+          "hostIPs": [
+            {
+              "ip": "172.18.0.3"
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Pending",
+          "podIP": "10.244.1.7",
+          "podIPs": [
+            {
+              "ip": "10.244.1.7"
+            }
+          ],
+          "qosClass": "Burstable",
+          "startTime": "2026-12-16T07:46:13Z"
+        }
+      }
+    ]
+  }
+}

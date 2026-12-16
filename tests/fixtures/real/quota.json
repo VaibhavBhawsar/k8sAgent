@@ -1,0 +1,321 @@
+{
+  "expected": "quota_exceeded",
+  "name": "quota",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:16Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "quota-6c5596656c",
+          "namespace": "shop-quota",
+          "resourceVersion": "775",
+          "uid": "23667949-c262-441d-a6de-9c82f28613a4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:16Z",
+        "message": "Error creating: pods \"quota-6c5596656c-mcfbh\" is forbidden: exceeded quota: no-pods, requested: pods=1, used: pods=0, limited: pods=0",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:16Z",
+          "name": "quota-6c5596656c.18f1ac4dc995a5ed",
+          "namespace": "shop-quota",
+          "resourceVersion": "781",
+          "uid": "84e53b76-f44d-46c8-b028-8e4ada5d5646"
+        },
+        "reason": "FailedCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:16Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "quota-6c5596656c",
+          "namespace": "shop-quota",
+          "resourceVersion": "782",
+          "uid": "23667949-c262-441d-a6de-9c82f28613a4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:16Z",
+        "message": "Error creating: pods \"quota-6c5596656c-fhfxj\" is forbidden: exceeded quota: no-pods, requested: pods=1, used: pods=0, limited: pods=0",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:16Z",
+          "name": "quota-6c5596656c.18f1ac4dce4b40af",
+          "namespace": "shop-quota",
+          "resourceVersion": "786",
+          "uid": "72fd62f6-8d1f-4731-9ba3-e4cc15e37d02"
+        },
+        "reason": "FailedCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:16Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "quota-6c5596656c",
+          "namespace": "shop-quota",
+          "resourceVersion": "782",
+          "uid": "23667949-c262-441d-a6de-9c82f28613a4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:16Z",
+        "message": "Error creating: pods \"quota-6c5596656c-cjsxp\" is forbidden: exceeded quota: no-pods, requested: pods=1, used: pods=0, limited: pods=0",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:16Z",
+          "name": "quota-6c5596656c.18f1ac4dce9a5e76",
+          "namespace": "shop-quota",
+          "resourceVersion": "792",
+          "uid": "4caa9fa2-6331-41d0-926b-d3071336a012"
+        },
+        "reason": "FailedCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:16Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "quota-6c5596656c",
+          "namespace": "shop-quota",
+          "resourceVersion": "782",
+          "uid": "23667949-c262-441d-a6de-9c82f28613a4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:16Z",
+        "message": "Error creating: pods \"quota-6c5596656c-z7q95\" is forbidden: exceeded quota: no-pods, requested: pods=1, used: pods=0, limited: pods=0",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:16Z",
+          "name": "quota-6c5596656c.18f1ac4dcff56924",
+          "namespace": "shop-quota",
+          "resourceVersion": "796",
+          "uid": "2bb38fa2-5756-4c73-a67c-d19259d0b696"
+        },
+        "reason": "FailedCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:16Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "quota-6c5596656c",
+          "namespace": "shop-quota",
+          "resourceVersion": "782",
+          "uid": "23667949-c262-441d-a6de-9c82f28613a4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:16Z",
+        "message": "Error creating: pods \"quota-6c5596656c-5vnpw\" is forbidden: exceeded quota: no-pods, requested: pods=1, used: pods=0, limited: pods=0",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:16Z",
+          "name": "quota-6c5596656c.18f1ac4dd64fe352",
+          "namespace": "shop-quota",
+          "resourceVersion": "803",
+          "uid": "0ced83a1-9f18-4973-8f55-3d8f2aa0b86c"
+        },
+        "reason": "FailedCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:16Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "quota-6c5596656c",
+          "namespace": "shop-quota",
+          "resourceVersion": "782",
+          "uid": "23667949-c262-441d-a6de-9c82f28613a4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:16Z",
+        "message": "Error creating: pods \"quota-6c5596656c-7nsp4\" is forbidden: exceeded quota: no-pods, requested: pods=1, used: pods=0, limited: pods=0",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:16Z",
+          "name": "quota-6c5596656c.18f1ac4de4cb0a1f",
+          "namespace": "shop-quota",
+          "resourceVersion": "809",
+          "uid": "8263483e-008e-475e-bc8b-3ad561f376e4"
+        },
+        "reason": "FailedCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:17Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "quota-6c5596656c",
+          "namespace": "shop-quota",
+          "resourceVersion": "782",
+          "uid": "23667949-c262-441d-a6de-9c82f28613a4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:17Z",
+        "message": "Error creating: pods \"quota-6c5596656c-b7g42\" is forbidden: exceeded quota: no-pods, requested: pods=1, used: pods=0, limited: pods=0",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "quota-6c5596656c.18f1ac4dee77edb9",
+          "namespace": "shop-quota",
+          "resourceVersion": "817",
+          "uid": "0fc8a169-e43a-4156-a8df-7f031d41ced5"
+        },
+        "reason": "FailedCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:17Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "quota-6c5596656c",
+          "namespace": "shop-quota",
+          "resourceVersion": "782",
+          "uid": "23667949-c262-441d-a6de-9c82f28613a4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:17Z",
+        "message": "Error creating: pods \"quota-6c5596656c-hzmjw\" is forbidden: exceeded quota: no-pods, requested: pods=1, used: pods=0, limited: pods=0",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "quota-6c5596656c.18f1ac4e01b0c607",
+          "namespace": "shop-quota",
+          "resourceVersion": "821",
+          "uid": "f1067ad1-0b86-4601-9957-d2ebf6423752"
+        },
+        "reason": "FailedCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:17Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "quota-6c5596656c",
+          "namespace": "shop-quota",
+          "resourceVersion": "782",
+          "uid": "23667949-c262-441d-a6de-9c82f28613a4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:17Z",
+        "message": "Error creating: pods \"quota-6c5596656c-g4ksh\" is forbidden: exceeded quota: no-pods, requested: pods=1, used: pods=0, limited: pods=0",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:17Z",
+          "name": "quota-6c5596656c.18f1ac4e27fcf906",
+          "namespace": "shop-quota",
+          "resourceVersion": "831",
+          "uid": "c7c15cae-23a8-4991-a09d-f2a6d304c20e"
+        },
+        "reason": "FailedCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 4,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:19Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "quota-6c5596656c",
+          "namespace": "shop-quota",
+          "resourceVersion": "782",
+          "uid": "23667949-c262-441d-a6de-9c82f28613a4"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:37Z",
+        "message": "(combined from similar events): Error creating: pods \"quota-6c5596656c-sz2m2\" is forbidden: exceeded quota: no-pods, requested: pods=1, used: pods=0, limited: pods=0",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:19Z",
+          "name": "quota-6c5596656c.18f1ac4e747b2bf2",
+          "namespace": "shop-quota",
+          "resourceVersion": "1026",
+          "uid": "850dca1c-f0d0-4f26-bdab-85c0e133689b"
+        },
+        "reason": "FailedCreate",
+        "reportingComponent": "",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Warning"
+      }
+    ],
+    "logs": {},
+    "namespace": "shop-quota",
+    "pods": []
+  }
+}

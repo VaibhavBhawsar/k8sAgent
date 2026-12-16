@@ -1,0 +1,203 @@
+{
+  "expected": "unschedulable_memory",
+  "name": "pending-memory",
+  "snapshot": {
+    "events": [
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "pending-memory-6cbc5dbfd9-qvmh8",
+          "namespace": "shop",
+          "resourceVersion": "699",
+          "uid": "292427ec-fe56-43f4-b0b5-12aa04710e42"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:14Z",
+        "message": "0/2 nodes are available: 1 Insufficient memory, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "pending-memory-6cbc5dbfd9-qvmh8.18f1ac4d6ad51868",
+          "namespace": "shop",
+          "resourceVersion": "700",
+          "uid": "c8dbff57-0aab-4e52-ac74-b2a5b8d39c97"
+        },
+        "reason": "FailedScheduling",
+        "reportingComponent": "default-scheduler",
+        "reportingInstance": "",
+        "source": {
+          "component": "default-scheduler"
+        },
+        "type": "Warning"
+      },
+      {
+        "apiVersion": "v1",
+        "count": 1,
+        "eventTime": null,
+        "firstTimestamp": "2026-12-16T07:46:14Z",
+        "involvedObject": {
+          "apiVersion": "apps/v1",
+          "kind": "ReplicaSet",
+          "name": "pending-memory-6cbc5dbfd9",
+          "namespace": "shop",
+          "resourceVersion": "698",
+          "uid": "516bceb4-7fb8-4d88-b9ab-84d115b22ce5"
+        },
+        "kind": "Event",
+        "lastTimestamp": "2026-12-16T07:46:14Z",
+        "message": "Created pod: pending-memory-6cbc5dbfd9-qvmh8",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "name": "pending-memory-6cbc5dbfd9.18f1ac4d6ad22705",
+          "namespace": "shop",
+          "resourceVersion": "705",
+          "uid": "6579638f-b630-4062-9797-32fe1152d4a7"
+        },
+        "reason": "SuccessfulCreate",
+        "reportingComponent": "replicaset-controller",
+        "reportingInstance": "",
+        "source": {
+          "component": "replicaset-controller"
+        },
+        "type": "Normal"
+      }
+    ],
+    "logs": {},
+    "namespace": "shop",
+    "pods": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "creationTimestamp": "2026-12-16T07:46:14Z",
+          "generateName": "pending-memory-6cbc5dbfd9-",
+          "generation": 1,
+          "labels": {
+            "app": "pending-memory",
+            "pod-template-hash": "6cbc5dbfd9"
+          },
+          "name": "pending-memory-6cbc5dbfd9-qvmh8",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "pending-memory-6cbc5dbfd9",
+              "uid": "516bceb4-7fb8-4d88-b9ab-84d115b22ce5"
+            }
+          ],
+          "resourceVersion": "701",
+          "uid": "292427ec-fe56-43f4-b0b5-12aa04710e42"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "nginx:1.27-alpine",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "pending-memory",
+              "resources": {
+                "requests": {
+                  "memory": "1000Gi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-bwzk9",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-bwzk9",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-16T07:46:14Z",
+              "message": "0/2 nodes are available: 1 Insufficient memory, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.",
+              "observedGeneration": 1,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "PodScheduled"
+            }
+          ],
+          "phase": "Pending",
+          "qosClass": "Burstable"
+        }
+      }
+    ]
+  }
+}
